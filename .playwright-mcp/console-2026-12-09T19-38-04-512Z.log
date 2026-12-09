@@ -1,0 +1,57 @@
+[  755800ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/_payload.json?_b=141ff124-7258-4027-b939-aabacf5c93e8:1
+[  755801ms] [ERROR] [NUXT_E7002] @ http://127.0.0.1:3125/_nuxt/BEmiNZqF.js:1
+[  755907ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/categories/casa-sanitro/_payload.json?_b=141ff124-7258-4027-b939-aabacf5c93e8:1
+[  755907ms] [ERROR] [NUXT_E7002] @ http://127.0.0.1:3125/_nuxt/BEmiNZqF.js:1
+[  755908ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/categories/electrowe/_payload.json?_b=141ff124-7258-4027-b939-aabacf5c93e8:1
+[  755908ms] [ERROR] [NUXT_E7002] @ http://127.0.0.1:3125/_nuxt/BEmiNZqF.js:1
+[  755923ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/categories/casa-sanitro/plumbing/_payload.json?_b=141ff124-7258-4027-b939-aabacf5c93e8:1
+[  755923ms] [ERROR] [NUXT_E7002] @ http://127.0.0.1:3125/_nuxt/BEmiNZqF.js:1
+[  755923ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/categories/electrowe/home-appliances/_payload.json?_b=141ff124-7258-4027-b939-aabacf5c93e8:1
+[  755923ms] [ERROR] [NUXT_E7002] @ http://127.0.0.1:3125/_nuxt/BEmiNZqF.js:1
+[  755959ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/categories/casa-sanitro/electrical/_payload.json?_b=141ff124-7258-4027-b939-aabacf5c93e8:1
+[  755960ms] [ERROR] [NUXT_E7002] @ http://127.0.0.1:3125/_nuxt/BEmiNZqF.js:1
+[  755960ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/categories/electrowe/kitchen-appliances/_payload.json?_b=141ff124-7258-4027-b939-aabacf5c93e8:1
+[  755960ms] [ERROR] [NUXT_E7002] @ http://127.0.0.1:3125/_nuxt/BEmiNZqF.js:1
+[  755973ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/collections/trade-essentials/_payload.json?_b=141ff124-7258-4027-b939-aabacf5c93e8:1
+[  755973ms] [ERROR] [NUXT_E7002] @ http://127.0.0.1:3125/_nuxt/BEmiNZqF.js:1
+[  755973ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/categories/electrowe/office-electronics/_payload.json?_b=141ff124-7258-4027-b939-aabacf5c93e8:1
+[  755973ms] [ERROR] [NUXT_E7002] @ http://127.0.0.1:3125/_nuxt/BEmiNZqF.js:1
+[  756007ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/collections/stay-powered/_payload.json?_b=141ff124-7258-4027-b939-aabacf5c93e8:1
+[  756008ms] [ERROR] [NUXT_E7002] @ http://127.0.0.1:3125/_nuxt/BEmiNZqF.js:1
+[  757950ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/_payload.json?_b=141ff124-7258-4027-b939-aabacf5c93e8:1
+[  757950ms] [ERROR] [NUXT_E7002] @ http://127.0.0.1:3125/_nuxt/BEmiNZqF.js:1
+[  757966ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/api/store/products?limit=50&order=newest:1
+[  757967ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/api/store/products?category=casa-sanitro&order=newest&limit=8:1
+[  757967ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/api/store/products?category=electrowe&order=newest&limit=8:1
+[  757969ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/api/store/products?limit=50&order=newest:1
+[  757970ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/api/store/products?category=casa-sanitro&order=newest&limit=8:1
+[  757971ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/api/store/products?category=electrowe&order=newest&limit=8:1
+[  758007ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/favicon.ico:1
+[  758053ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/categories/casa-sanitro/_payload.json?_b=141ff124-7258-4027-b939-aabacf5c93e8:1
+[  758053ms] [ERROR] [NUXT_E7002] @ http://127.0.0.1:3125/_nuxt/BEmiNZqF.js:1
+[  758053ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/categories/electrowe/_payload.json?_b=141ff124-7258-4027-b939-aabacf5c93e8:1
+[  758053ms] [ERROR] [NUXT_E7002] @ http://127.0.0.1:3125/_nuxt/BEmiNZqF.js:1
+[  758996ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/categories/casa-sanitro/_payload.json?_b=141ff124-7258-4027-b939-aabacf5c93e8:1
+[  758996ms] [ERROR] [NUXT_E7002] @ http://127.0.0.1:3125/_nuxt/BEmiNZqF.js:1
+[  759049ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/categories/casa-sanitro/_payload.json?_b=141ff124-7258-4027-b939-aabacf5c93e8:1
+[  759049ms] [ERROR] [NUXT_E7002] @ http://127.0.0.1:3125/_nuxt/BEmiNZqF.js:1
+[  759068ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/categories/casa-sanitro/plumbing/_payload.json?_b=141ff124-7258-4027-b939-aabacf5c93e8:1
+[  759068ms] [ERROR] [NUXT_E7002] @ http://127.0.0.1:3125/_nuxt/BEmiNZqF.js:1
+[  759085ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/categories/casa-sanitro/plumbing/pipes-fittings/_payload.json?_b=141ff124-7258-4027-b939-aabacf5c93e8:1
+[  759085ms] [ERROR] [NUXT_E7002] @ http://127.0.0.1:3125/_nuxt/BEmiNZqF.js:1
+[  759085ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/categories/casa-sanitro/plumbing/taps-mixers/_payload.json?_b=141ff124-7258-4027-b939-aabacf5c93e8:1
+[  759085ms] [ERROR] [NUXT_E7002] @ http://127.0.0.1:3125/_nuxt/BEmiNZqF.js:1
+[  759133ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/categories/casa-sanitro/plumbing/sanitaryware/_payload.json?_b=141ff124-7258-4027-b939-aabacf5c93e8:1
+[  759133ms] [ERROR] [NUXT_E7002] @ http://127.0.0.1:3125/_nuxt/BEmiNZqF.js:1
+[  759133ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/categories/casa-sanitro/plumbing/pumps-water-heaters/_payload.json?_b=141ff124-7258-4027-b939-aabacf5c93e8:1
+[  759133ms] [ERROR] [NUXT_E7002] @ http://127.0.0.1:3125/_nuxt/BEmiNZqF.js:1
+[  759219ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/categories/casa-sanitro/electrical/_payload.json?_b=141ff124-7258-4027-b939-aabacf5c93e8:1
+[  759219ms] [ERROR] [NUXT_E7002] @ http://127.0.0.1:3125/_nuxt/BEmiNZqF.js:1
+[  759219ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/categories/casa-sanitro/electrical/cables-wiring/_payload.json?_b=141ff124-7258-4027-b939-aabacf5c93e8:1
+[  759219ms] [ERROR] [NUXT_E7002] @ http://127.0.0.1:3125/_nuxt/BEmiNZqF.js:1
+[  759219ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/categories/casa-sanitro/electrical/switches-sockets/_payload.json?_b=141ff124-7258-4027-b939-aabacf5c93e8:1
+[  759219ms] [ERROR] [NUXT_E7002] @ http://127.0.0.1:3125/_nuxt/BEmiNZqF.js:1
+[  759319ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/categories/casa-sanitro/electrical/lighting/_payload.json?_b=141ff124-7258-4027-b939-aabacf5c93e8:1
+[  759319ms] [ERROR] [NUXT_E7002] @ http://127.0.0.1:3125/_nuxt/BEmiNZqF.js:1
+[  759319ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3125/categories/casa-sanitro/electrical/distribution-boards/_payload.json?_b=141ff124-7258-4027-b939-aabacf5c93e8:1
+[  759319ms] [ERROR] [NUXT_E7002] @ http://127.0.0.1:3125/_nuxt/BEmiNZqF.js:1

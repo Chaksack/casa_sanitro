@@ -30,9 +30,9 @@ const columns = [
           <p class="footer-brand__note">Trade counter in Tema, showroom in Osu</p>
         </div>
         <nav v-for="c in columns" :key="c.title" class="footer-col" :aria-label="c.title">
-          <p class="footer-col__title" :class="c.department ? `footer-col__title--${c.department.handle}` : undefined">
-            <StoreDeptMark v-if="c.department" :department="c.department" :size="18" />
-            {{ c.title }}
+          <p class="footer-col__title">
+            <img v-if="c.department" :src="c.department.logo.src" :alt="c.title" :width="c.department.logo.width" :height="c.department.logo.height" loading="lazy" class="footer-col__logo">
+            <template v-else>{{ c.title }}</template>
           </p>
           <ul>
             <li v-for="l in c.links" :key="l.to"><NuxtLink :to="l.to">{{ l.label }}</NuxtLink></li>
@@ -100,21 +100,24 @@ const columns = [
   color: var(--ink-3);
 }
 .footer-col__title {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  /* Tall enough for the department logos, so text headings line up with them. */
+  min-height: 40px;
+  display: flex;
+  align-items: flex-end;
   font-size: 14px;
   color: var(--ink);
 }
-.footer-col__title--casa-sanitro {
-  color: var(--sanitro);
-}
-.footer-col__title--electrowe {
-  color: var(--electrowe);
+.footer-col__logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-height: 40px;
+  max-width: 100%;
+  margin-left: -4px; /* the logo files carry a little built-in padding */
 }
 .footer-col ul {
   list-style: none;
-  margin: 24px 0 0;
+  margin: 18px 0 0;
   padding: 0;
   display: flex;
   flex-direction: column;

@@ -7244,17 +7244,17 @@ var virtual_nuxt__nuxt_test_2Froutes_default = [
 	{
 		name: "products-handle",
 		path: "/products/:handle()",
-		component: () => import('../build/_handle_-CNCrkX7Q.mjs')
+		component: () => import('../build/_handle_-Di2vkjeB.mjs')
 	},
 	{
 		name: "categories-handle",
 		path: "/categories/:handle(.*)*",
-		component: () => import('../build/_...handle_-B3UvNfrh.mjs')
+		component: () => import('../build/_...handle_-EqgvLXHh.mjs')
 	},
 	{
 		name: "about",
 		path: "/about",
-		component: () => import('../build/about-DBi4WDIK.mjs')
+		component: () => import('../build/about-CDDRCt9K.mjs')
 	},
 	{
 		name: "account",
@@ -7296,7 +7296,7 @@ var virtual_nuxt__nuxt_test_2Froutes_default = [
 	{
 		name: "index",
 		path: "/",
-		component: () => import('../build/pages-D8_IpYK_.mjs')
+		component: () => import('../build/pages-CSZnEC4V.mjs')
 	}
 ];
 // node_modules/.pnpm/nuxt@4.6.4_@babel+plugin-syntax-jsx@7.29.7_@babel+core@7.29.13__@babel+plugin-syntax-ty_ccd994fb0f1de01797429d445ee87987/node_modules/nuxt/dist/pages/runtime/plugins/router.js
@@ -8742,7 +8742,7 @@ var virtual_nuxt__nuxt_test_2Fplugins_server_default = [
 var virtual_nuxt__nuxt_test_2Flayouts_default = {
 	admin: defineAsyncComponent(() => import('../build/admin-DJFaZ_BN.mjs').then((m) => m.default || m)),
 	auth: defineAsyncComponent(() => import('../build/auth-Cm8z9Q_s.mjs').then((m) => m.default || m)),
-	default: defineAsyncComponent(() => import('../build/default-CaiA9fKL.mjs').then((m) => m.default || m)),
+	default: defineAsyncComponent(() => import('../build/default-CumyKATD.mjs').then((m) => m.default || m)),
 	settings: defineAsyncComponent(() => import('../build/settings-BV1a-YF6.mjs').then((m) => m.default || m))
 };
 // node_modules/.pnpm/nuxt@4.6.4_@babel+plugin-syntax-jsx@7.29.7_@babel+core@7.29.13__@babel+plugin-syntax-ty_ccd994fb0f1de01797429d445ee87987/node_modules/nuxt/dist/app/components/nuxt-layout.js

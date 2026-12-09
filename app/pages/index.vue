@@ -37,7 +37,6 @@ const scenes: Record<Department['handle'], string[]> = {
   electrowe: ['inverter-split-ac', 'smart-tv-55', 'ups-1500va'],
 }
 const departments = DEPARTMENTS.map((d, i) => ({ ...d, products: deptRails[i]!.data, scene: scenes[d.handle] }))
-const wallLinks = (d: Department) => d.sections.flatMap((s) => s.links)
 
 const projects = [
   { handle: 'trade-essentials', title: 'Trade Essentials', text: 'Pipe, cable, fittings and fixtures from Casa Sanitro.', image: 'twin-earth-cable-100m' },
@@ -89,16 +88,33 @@ const promises = [
     <section class="chapter" aria-labelledby="index-title">
       <div class="pair">
         <h2 id="index-title" class="pair__title">Shop by category</h2>
-        <p class="pair__sub">Every aisle, across both departments.</p>
+        <p class="pair__sub">Every aisle in both departments, from pipe to printers.</p>
       </div>
-      <nav class="wall" aria-label="All categories">
-        <div v-for="d in DEPARTMENTS" :key="d.handle" class="wall__para" :class="`wall__para--${d.handle}`">
-          <NuxtLink :to="d.to" class="wall__dept"><StoreDeptMark :department="d" :size="26" />{{ d.name }}</NuxtLink>
-          <template v-for="l in wallLinks(d)" :key="l.to">
-            <NuxtLink :to="l.to" class="wall__link">{{ l.label }}</NuxtLink>{{ ' ' }}
-          </template>
+      <div class="cat-blocks">
+        <div v-for="d in DEPARTMENTS" :key="d.handle" class="cat-block" :class="`cat-block--${d.handle}`">
+          <div class="cat-block__head">
+            <NuxtLink :to="d.to" class="cat-block__brand">
+              <img :src="d.logo.src" :alt="d.name" :width="d.logo.width" :height="d.logo.height" loading="lazy" class="cat-block__logo">
+            </NuxtLink>
+            <p class="cat-block__short">{{ d.short }}</p>
+            <UiButton :to="d.to" size="sm" class="cat-block__all">Shop all {{ d.name }}</UiButton>
+          </div>
+          <nav v-for="sec in d.sections" :key="sec.to" class="cat-row" :aria-label="`${d.name}: ${sec.label}`">
+            <NuxtLink v-if="d.sections.length > 1" :to="sec.to" class="cat-row__label">{{ sec.label }}</NuxtLink>
+            <ul class="cat-grid" :class="`cat-grid--${sec.links.length}`">
+              <li v-for="l in sec.links" :key="l.to">
+                <NuxtLink :to="l.to" class="cat-tile">
+                  <span class="cat-tile__img"><img v-if="l.image" :src="img(l.image)" alt="" width="200" height="250" loading="lazy"></span>
+                  <span class="cat-tile__text">
+                    <span class="cat-tile__name">{{ l.label }}</span>
+                    <span v-if="l.blurb" class="cat-tile__blurb">{{ l.blurb }}</span>
+                  </span>
+                </NuxtLink>
+              </li>
+            </ul>
+          </nav>
         </div>
-      </nav>
+      </div>
     </section>
 
     <!-- Departments -->
@@ -320,40 +336,124 @@ const promises = [
   max-width: 260px;
 }
 
-/* Category wall */
-.wall {
+/* Shop by category: one block per department, image tiles per category */
+.cat-blocks {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
-.wall__para {
-  font-size: 24px;
-  font-weight: 500;
-  line-height: 1.6;
-  letter-spacing: 0.0083em;
-  max-width: 1000px;
+.cat-block {
+  padding: 24px;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--paper);
 }
-.wall__dept {
-  display: inline-flex;
+.cat-block__head {
+  display: flex;
   align-items: center;
-  gap: 10px;
-  margin-right: 16px;
-  vertical-align: -4px;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
 }
-.wall__para--casa-sanitro .wall__dept {
-  color: var(--sanitro);
+.cat-block__brand {
+  display: block;
+  flex: none;
 }
-.wall__para--electrowe .wall__dept {
-  color: var(--electrowe);
+.cat-block__logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-height: 56px;
+  max-width: 220px;
+  margin: -6px 0 -6px -6px; /* the logo files carry a little built-in padding */
 }
-.wall__link {
-  color: var(--ink-2);
-  margin-right: 0.45em;
+.cat-block__short {
+  font-family: var(--font-utility);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-3);
 }
-.wall__link:hover,
-.wall__dept:hover {
+.cat-block__all {
+  margin-left: auto;
+}
+.cat-row + .cat-row {
+  margin-top: 20px;
+}
+.cat-row__label {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 14px;
   color: var(--ink);
+}
+.cat-row__label:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cat-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.cat-grid--5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+.cat-tile {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  overflow: hidden;
+  color: inherit;
   text-decoration: none;
+}
+.cat-tile:hover {
+  border-color: var(--ink);
+  text-decoration: none;
+}
+.cat-tile__img {
+  display: block;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  background: var(--putty);
+}
+.cat-tile__img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 52%;
+}
+.cat-tile__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px 14px;
+}
+.cat-tile__name {
+  font-size: 14px;
+  color: var(--ink);
+}
+.cat-tile:hover .cat-tile__name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cat-tile__blurb {
+  font-family: var(--font-utility);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cat-tile__img img {
+    transition: transform 0.25s ease;
+  }
+  .cat-tile:hover .cat-tile__img img {
+    transform: scale(1.05);
+  }
 }
 
 /* Department shells */
@@ -576,6 +676,10 @@ const promises = [
   .promises {
     grid-template-columns: repeat(2, 1fr);
   }
+  .cat-grid,
+  .cat-grid--5 {
+    grid-template-columns: repeat(3, 1fr);
+  }
   .depts {
     gap: 16px;
   }
@@ -593,9 +697,6 @@ const promises = [
   .shell {
     min-height: 400px;
   }
-  .wall__para {
-    font-size: 20px;
-  }
   .chapter {
     padding-top: 88px;
   }
@@ -610,6 +711,16 @@ const promises = [
   .projects,
   .promises {
     grid-template-columns: 1fr;
+  }
+  .cat-grid,
+  .cat-grid--5 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cat-block {
+    padding: 16px;
+  }
+  .cat-block__all {
+    margin-left: 0;
   }
 }
 </style>
