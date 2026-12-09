@@ -342,7 +342,7 @@ const typeOptions = computed<SelectOption[]>(() => [{ value: '', label: 'No type
       <div class="detail-main">
         <UiCard title="General">
           <div class="stack" style="--stack-gap: 14px">
-            <UiInput v-model="form.title" label="Title" required :error="errors.title" placeholder="Kente Weave Tote" />
+            <UiInput v-model="form.title" label="Title" required :error="errors.title" placeholder="Single-Lever Basin Mixer" />
             <div class="form-grid">
               <UiInput v-model="form.subtitle" label="Subtitle" placeholder="Handwoven in Bonwire" />
               <UiInput v-model="form.handle" label="Handle" mono :error="errors.handle" hint="Used in the product URL" @update:model-value="handleTouched = true" />
@@ -484,7 +484,7 @@ const typeOptions = computed<SelectOption[]>(() => [{ value: '', label: 'No type
           <div class="stack" style="--stack-gap: 14px">
             <UiSelect v-model="form.collectionId" label="Collection" :options="collectionOptions" />
             <UiSelect v-model="form.typeId" label="Type" :options="typeOptions" />
-            <UiInput v-model="form.tagsText" label="Tags" hint="Comma separated" placeholder="handmade, kente" />
+            <UiInput v-model="form.tagsText" label="Tags" hint="Comma separated" placeholder="bathroom, brass" />
             <fieldset class="fieldset">
               <legend class="field-label">Categories</legend>
               <div class="category-list">

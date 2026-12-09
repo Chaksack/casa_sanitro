@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="White instant electric shower heater with hose and handset">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f6f6"/><stop offset="1" stop-color="#e4e4e4"/></linearGradient>
+<linearGradient id="chrome" x1="0" x2="1"><stop offset="0" stop-color="#7f8389"/><stop offset=".3" stop-color="#f5f6f7"/><stop offset=".55" stop-color="#aeb2b8"/><stop offset=".78" stop-color="#eceef0"/><stop offset="1" stop-color="#777b81"/></linearGradient>
+<linearGradient id="chromeV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f7f8"/><stop offset=".45" stop-color="#b3b7bd"/><stop offset=".7" stop-color="#e6e8ea"/><stop offset="1" stop-color="#7c8086"/></linearGradient>
+<linearGradient id="white" x1="0" x2="1"><stop offset="0" stop-color="#e2e2dd"/><stop offset=".35" stop-color="#ffffff"/><stop offset="1" stop-color="#ebebe6"/></linearGradient>
+<linearGradient id="whiteV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3e3de"/></linearGradient>
+<linearGradient id="whiteSide" x1="0" x2="1"><stop offset="0" stop-color="#d9d9d3"/><stop offset="1" stop-color="#c7c7c0"/></linearGradient>
+<linearGradient id="black" x1="0" x2="1"><stop offset="0" stop-color="#141417"/><stop offset=".5" stop-color="#34353b"/><stop offset="1" stop-color="#18181b"/></linearGradient>
+<linearGradient id="blackV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3b41"/><stop offset="1" stop-color="#141417"/></linearGradient>
+<linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9eaec"/><stop offset=".5" stop-color="#c9ccd0"/><stop offset="1" stop-color="#a9adb3"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2c31"/><stop offset=".55" stop-color="#121316"/><stop offset="1" stop-color="#25272c"/></linearGradient>
+<linearGradient id="motor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b8fd1"/><stop offset=".35" stop-color="#8db4e6"/><stop offset=".7" stop-color="#2f62a6"/><stop offset="1" stop-color="#1d4378"/></linearGradient>
+<linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#8a6424"/><stop offset=".4" stop-color="#e3bd6e"/><stop offset="1" stop-color="#9c7230"/></linearGradient>
+<linearGradient id="pipe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8a5b"/><stop offset=".3" stop-color="#8fd0a6"/><stop offset=".65" stop-color="#3c8657"/><stop offset="1" stop-color="#245a39"/></linearGradient>
+<linearGradient id="cable" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4d5d6"/><stop offset="1" stop-color="#9a9c9f"/></linearGradient>
+<linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f3b63"/><stop offset=".5" stop-color="#2f7d8c"/><stop offset="1" stop-color="#f0a35e"/></linearGradient>
+<linearGradient id="desk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9e4f2"/><stop offset="1" stop-color="#7f9cc4"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#fffdf2"/><stop offset=".7" stop-color="#fbf6df"/><stop offset="1" stop-color="#ece7d2"/></radialGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#fff6c8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>
+<radialGradient id="shadow"><stop offset="0" stop-color="#26251e" stop-opacity=".30"/><stop offset="1" stop-color="#26251e" stop-opacity="0"/></radialGradient>
+</defs>
+<radialGradient id="stagelight" cx="50%" cy="48%" r="55%"><stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset=".6" stop-color="#ffffff" stop-opacity=".2"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+<rect width="800" height="1000" fill="url(#bg)"/>
+<rect width="800" height="1000" fill="url(#stagelight)"/>
+<ellipse cx="430" cy="800" rx="240" ry="30" fill="url(#shadow)"/>
+<rect x="250" y="250" width="300" height="420" rx="34" fill="url(#white)" stroke="#b9b8b1" stroke-width="3"/>
+<rect x="250" y="250" width="300" height="70" rx="34" fill="#ffffff" opacity=".6"/>
+<circle cx="400" cy="440" r="70" fill="#f4f4f1" stroke="#cfcec8" stroke-width="4"/>
+<circle cx="400" cy="440" r="48" fill="url(#chrome)"/>
+<rect x="396" y="396" width="8" height="34" rx="4" fill="#3a3b40"/>
+<rect x="330" y="545" width="60" height="30" rx="15" fill="#e7e7e2" stroke="#cfcec8" stroke-width="3"/>
+<rect x="410" y="545" width="60" height="30" rx="15" fill="#e7e7e2" stroke="#cfcec8" stroke-width="3"/>
+<circle cx="400" cy="620" r="7" fill="#f54e00"/>
+<rect x="375" y="668" width="50" height="34" rx="6" fill="url(#chrome)"/>
+<path d="M400 700 C400 800 500 830 540 778" fill="none" stroke="url(#chromeV)" stroke-width="16" stroke-linecap="round"/>
+<g transform="translate(600 640) rotate(25)">
+<rect x="-18" y="0" width="36" height="150" rx="18" fill="url(#chrome)"/>
+<circle cx="0" cy="-14" r="56" fill="url(#chrome)"/>
+<circle cx="0" cy="-14" r="42" fill="#e9eaec"/>
+<g fill="#9a9ea4"><circle cx="0" cy="-14" r="4"/><circle cx="-16" cy="-14" r="4"/><circle cx="16" cy="-14" r="4"/><circle cx="0" cy="-30" r="4"/><circle cx="0" cy="2" r="4"/><circle cx="-12" cy="-28" r="4"/><circle cx="12" cy="-28" r="4"/><circle cx="-12" cy="0" r="4"/><circle cx="12" cy="0" r="4"/></g>
+</g>
+</svg>

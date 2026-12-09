@@ -16,7 +16,7 @@ async function placeOrder(request: APIRequestContext, pk: string) {
   const created = await request.post('/api/store/carts', { headers: h, data: {} })
   if (!created.ok()) throw new Error(`cart: ${created.status()} ${await created.text()}`)
   const cart = (await created.json()).cart
-  const product = (await (await request.get('/api/store/products/shea-body-butter-250ml', { headers: h })).json()).product
+  const product = (await (await request.get('/api/store/products/led-panel-light-18w', { headers: h })).json()).product
   const added = await request.post(`/api/store/carts/${cart.id}/line-items`, { headers: h, data: { variantId: product.variants[0].id, quantity: 1 } })
   if (!added.ok()) throw new Error(`add: ${added.status()} ${await added.text()}`)
   await request.post(`/api/store/carts/${cart.id}`, { headers: h, data: { email: `e2e-ship-${Date.now()}@kola.test`, shippingAddress: { firstName: 'Esi', lastName: 'Ship', address1: '1 Ring Road', city: 'Accra', countryCode: 'GH', phone: '+233200000009' } } })

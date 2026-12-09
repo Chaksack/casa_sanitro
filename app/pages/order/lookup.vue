@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { StoreOrderData } from '~/components/store/OrderView.vue'
 
-useSeoMeta({ title: 'Find an order · Kola Market', robots: 'noindex' })
+useSeoMeta({ title: 'Find an order · Parwani', robots: 'noindex' })
 const form = reactive({ displayId: '', email: '' })
 const order = ref<StoreOrderData | null>(null)
 const error = ref('')

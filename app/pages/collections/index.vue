@@ -1,5 +1,5 @@
 <script setup lang="ts">
-useSeoMeta({ title: 'Collections · Kola Market' })
+useSeoMeta({ title: 'Collections · Parwani' })
 const { data } = await useStoreFetch<{ data: { id: string; title: string; handle: string; description: string | null; thumbnail: string | null; productCount: number }[] }>('/api/store/collections', { key: 'store-collections', default: () => ({ data: [] }) })
 </script>
 

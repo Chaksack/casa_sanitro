@@ -1,0 +1,1 @@
+function e(e,t=`Something went wrong`){return e?.data?.message||t}function t(e){return e?.data?.code}function n(e){let t=e?.data?.details,n={};if(Array.isArray(t))for(let e of t)e.path&&e.message&&!n[e.path]&&(n[e.path]=e.message);return n}export{e as n,n as r,t};

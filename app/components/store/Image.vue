@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** Product media on a stage-colour backing. Uses @nuxt/image for real URLs, a plain <img> for data: URLs. */
+/** Product media on a stage-colour backing. Uses @nuxt/image for raster URLs, a plain <img> for data: URLs and SVGs. */
 const props = withDefaults(defineProps<{ src?: string | null; alt?: string; seed?: string; ratio?: string; sizes?: string; eager?: boolean }>(), { ratio: '4 / 5', sizes: '(max-width: 768px) 50vw, 25vw' })
 const stages = ['warm', 'stone', 'sage', 'blue'] as const
 const stage = computed(() => {
@@ -7,16 +7,17 @@ const stage = computed(() => {
   for (const c of props.seed ?? props.alt ?? '') h = (h * 31 + c.charCodeAt(0)) >>> 0
   return stages[h % stages.length]
 })
-const isData = computed(() => Boolean(props.src?.startsWith('data:')))
+// data: URLs and SVGs skip the image optimiser (it would rasterise SVGs, and Vercel refuses them).
+const isData = computed(() => Boolean(props.src && (props.src.startsWith('data:') || /\.svg(\?|$)/i.test(props.src))))
 </script>
 
 <template>
   <div class="store-img" :style="{ aspectRatio: ratio, background: `var(--stage-${stage})` }">
     <template v-if="src">
-      <img v-if="isData" :src="src" :alt="alt ?? ''" :loading="eager ? 'eager' : 'lazy'" decoding="async">
+      <img v-if="isData" :src="src" :alt="alt ?? ''" :loading="eager ? 'eager' : 'lazy'" :fetchpriority="eager ? 'high' : undefined" :decoding="eager ? 'sync' : 'async'">
       <NuxtImg v-else :src="src" :alt="alt ?? ''" :sizes="sizes" :loading="eager ? 'eager' : 'lazy'" :fetchpriority="eager ? 'high' : undefined" format="webp" />
     </template>
-    <span v-else class="store-img__mark" aria-hidden="true">{{ (alt ?? 'K').charAt(0) }}</span>
+    <span v-else class="store-img__mark" aria-hidden="true">{{ (alt ?? 'C').charAt(0) }}</span>
   </div>
 </template>
 

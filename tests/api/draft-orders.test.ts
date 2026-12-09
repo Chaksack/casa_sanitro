@@ -8,7 +8,7 @@ describe.skipIf(!hasServer)('draft orders', () => {
     const c = await adminClient()
     const regions = await c.get<{ data: { id: string; currencyCode: string }[] }>('/api/admin/regions')
     const gh = regions.body.data.find((r) => r.currencyCode === 'GHS')!
-    const variant = (await c.get<{ data: { id: string; title: string }[] }>('/api/admin/variants?q=Ceramic')).body.data[0]!
+    const variant = (await c.get<{ data: { id: string; title: string }[] }>('/api/admin/variants?q=Microwave')).body.data[0]!
     const options = await c.get<{ data: { id: string; name: string }[] }>(`/api/admin/shipping-options?regionId=${gh.id}`)
     const pickup = options.body.data.find((o) => o.name.includes('Pick up'))!
     const before = await levelsFor(variant.id)

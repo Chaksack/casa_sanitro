@@ -3,7 +3,7 @@ import { formatMoney } from '#shared/utils/money'
 import { countryName } from '#shared/utils/countries'
 
 definePageMeta({ middleware: 'customer-auth' })
-useSeoMeta({ title: 'Your account · Kola Market', robots: 'noindex' })
+useSeoMeta({ title: 'Your account · Parwani', robots: 'noindex' })
 
 interface Address {
   id: string

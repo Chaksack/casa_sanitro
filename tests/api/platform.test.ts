@@ -44,7 +44,7 @@ describe.skipIf(!hasServer)('outgoing webhooks', () => {
     expect(endpoint.secretSalt).toBeUndefined()
 
     received.length = 0
-    const order = await placeOrder([{ handle: 'shea-body-butter-250ml', quantity: 1 }])
+    const order = await placeOrder([{ handle: 'led-panel-light-18w', quantity: 1 }])
     await new Promise((r) => setTimeout(r, 300))
     const hit = received.find((r) => r.headers['kola-event'] === 'order.placed' && r.body.includes(order.id))
     expect(hit).toBeTruthy()
@@ -140,15 +140,15 @@ describe.skipIf(!hasServer)('docs, reviews and audit log', () => {
   it('holds storefront reviews for moderation until approved', async () => {
     const title = `Beautiful weave ${Date.now()}`
     const c = new Client({ 'x-publishable-api-key': await publishableKey() })
-    const sent = await c.post('/api/store/products/kente-weave-tote/reviews', { authorName: 'Afua', rating: 5, title, body: 'Carried it all week.' })
+    const sent = await c.post('/api/store/products/basin-mixer-tap/reviews', { authorName: 'Afua', rating: 5, title, body: 'Carried it all week.' })
     expect(sent.status).toBe(200)
-    const before = await c.get<{ data: { title: string }[] }>('/api/store/products/kente-weave-tote/reviews')
+    const before = await c.get<{ data: { title: string }[] }>('/api/store/products/basin-mixer-tap/reviews')
     expect(before.body.data.some((r) => r.title === title)).toBe(false)
     const admin = await adminClient()
     const pending = await admin.get<{ data: { id: string; title: string }[] }>('/api/admin/reviews?status=pending&limit=200')
     const mine = pending.body.data.find((r) => r.title === title)!
     await admin.post(`/api/admin/reviews/${mine.id}`, { status: 'approved' })
-    const after = await c.get<{ data: { title: string }[]; average: number }>('/api/store/products/kente-weave-tote/reviews')
+    const after = await c.get<{ data: { title: string }[]; average: number }>('/api/store/products/basin-mixer-tap/reviews')
     expect(after.body.data.some((r) => r.title === title)).toBe(true)
     expect(after.body.average).toBeGreaterThan(0)
   })

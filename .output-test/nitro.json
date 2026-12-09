@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-09T19:07:49.499Z",
+  "preset": "node-server",
+  "framework": {
+    "name": "nuxt",
+    "version": "4.6.4"
+  },
+  "versions": {
+    "nitro": "2.13.5"
+  },
+  "commands": {
+    "preview": "node server/index.mjs"
+  },
+  "config": {
+    "vercel": {
+      "config": {
+        "crons": [
+          {
+            "path": "/api/cron/cart-expiry",
+            "schedule": "0 3 * * *"
+          },
+          {
+            "path": "/api/cron/reservation-release",
+            "schedule": "30 3 * * *"
+          },
+          {
+            "path": "/api/cron/webhook-retry",
+            "schedule": "0 4 * * *"
+          }
+        ]
+      }
+    }
+  }
+}

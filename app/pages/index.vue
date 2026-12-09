@@ -1,170 +1,614 @@
 <script setup lang="ts">
+import { HardHat, ShieldCheck, Truck, Wrench } from '@lucide/vue'
 import type { ProductCardData } from '~/components/store/ProductCard.vue'
+import type { Department } from '~/utils/departments'
 
 useSeoMeta({
-  title: 'Kola Market · Goods made in Ghana',
-  description: 'Kente totes, shea butter, Adinkra linen and Bolga baskets, made by Ghanaian makers and shipped from Tema.',
-  ogTitle: 'Kola Market',
-  ogDescription: 'Goods made in Ghana, from Bonwire looms to Bolga weavers.',
+  title: 'Parwani · Casa Sanitro and Electrowe',
+  description: 'Two departments, one store. Casa Sanitro for plumbing and electrical supplies; Electrowe for home appliances, office electronics and backup power. Delivered across Ghana.',
+  ogTitle: 'Parwani',
+  ogDescription: 'Casa Sanitro for plumbing and electrical. Electrowe for electronics and appliances.',
 })
 
+const img = (handle: string) => `/images/products/${handle}.svg`
 const { regionQuery } = useRegion()
 type List = { data: ProductCardData[] }
-const [{ data: featured }, { data: arrivals }] = await Promise.all([
-  useStoreFetch<List>('/api/store/products', { key: 'home-featured', query: computed(() => ({ collection: 'harmattan-edit', limit: 8, regionId: regionQuery.value })), default: () => ({ data: [] }) }),
-  useStoreFetch<List>('/api/store/products', { key: 'home-arrivals', query: computed(() => ({ order: 'newest', limit: 8, regionId: regionQuery.value })), default: () => ({ data: [] }) }),
+
+const [all, ...deptRails] = await Promise.all([
+  useStoreFetch<List>('/api/store/products', { key: 'home-all', query: computed(() => ({ limit: 50, order: 'newest', regionId: regionQuery.value })), default: () => ({ data: [] }) }),
+  ...DEPARTMENTS.map((d) =>
+    useStoreFetch<List>('/api/store/products', {
+      key: `home-dept-${d.handle}`,
+      query: computed(() => ({ category: d.handle, order: 'newest', limit: 8, regionId: regionQuery.value })),
+      default: () => ({ data: [] }),
+    }),
+  ),
 ])
+// Biggest saving first.
+const deals = computed(() =>
+  all.data.value.data
+    .filter((p) => p.price && p.price.originalAmount > p.price.amount)
+    .sort((a, b) => b.price!.originalAmount - b.price!.amount - (a.price!.originalAmount - a.price!.amount))
+    .slice(0, 8),
+)
+
+const scenes: Record<Department['handle'], string[]> = {
+  'casa-sanitro': ['close-coupled-wc', 'basin-mixer-tap', 'consumer-unit-rcd'],
+  electrowe: ['inverter-split-ac', 'smart-tv-55', 'ups-1500va'],
+}
+const departments = DEPARTMENTS.map((d, i) => ({ ...d, products: deptRails[i]!.data, scene: scenes[d.handle] }))
+const wallLinks = (d: Department) => d.sections.flatMap((s) => s.links)
+
+const projects = [
+  { handle: 'trade-essentials', title: 'Trade Essentials', text: 'Pipe, cable, fittings and fixtures from Casa Sanitro.', image: 'twin-earth-cable-100m' },
+  { handle: 'home-comfort', title: 'Home Comfort', text: 'Air conditioners, fans, freezers and microwaves.', image: 'standing-fan' },
+  { handle: 'office-setup', title: 'Office Setup', text: 'Printers, monitors and a UPS for every desk.', image: 'full-hd-monitor' },
+  { handle: 'stay-powered', title: 'Stay Powered', text: 'Stabilisers and surge protection for lights-out days.', image: 'voltage-stabiliser' },
+]
+
+const promises = [
+  { icon: ShieldCheck, title: 'Genuine stock', note: 'Warranty', text: 'Manufacturer warranty on every appliance and fitting, and we handle the claims.' },
+  { icon: Truck, title: 'Fast delivery', note: '1–4 days', text: 'Same or next day in Accra and Tema, 2–4 working days across Ghana.' },
+  { icon: Wrench, title: 'Installation', note: 'On request', text: 'Vetted plumbers, electricians and technicians to fit what you buy.' },
+  { icon: HardHat, title: 'Trade pricing', note: 'Contractors', text: 'Volume pricing, collection in Tema and monthly credit once approved.' },
+]
 </script>
 
 <template>
   <div class="home">
-    <section class="hero">
-      <p class="hero__opening">Goods made in Ghana, from Bonwire looms to Bolga weavers.</p>
-      <h1 class="display hero__title">
-        Made slowly.
-        <span class="heading-second">Carried for years.</span>
-      </h1>
-      <div class="row hero__cta">
-        <UiButton variant="primary" to="/shop">Shop now</UiButton>
-        <UiButton to="/collections">Browse collections</UiButton>
+    <!-- Opening: a modest centred headline -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <p class="eyebrow">Two departments, one store</p>
+        <h1 id="hero-title" class="hero__title">Fit it, wire it, plug it in.</h1>
+        <p class="hero__lead">Casa Sanitro for plumbing and electrical. Electrowe for electronics and appliances. Delivered across Ghana.</p>
+        <div class="hero__actions">
+          <UiButton variant="primary" :to="DEPARTMENTS[0]!.to">Shop Casa Sanitro</UiButton>
+          <UiButton :to="DEPARTMENTS[1]!.to">Shop Electrowe</UiButton>
+        </div>
+        <div class="hero__utility">
+          <NuxtLink to="/about#trade">Trade pricing for contractors</NuxtLink>
+          <NuxtLink to="/about#visit">Collect in Tema or Osu</NuxtLink>
+        </div>
+      </div>
+
+      <div v-if="deals.length" class="frame">
+        <div class="frame__window">
+          <div class="pair">
+            <h2 class="pair__title">Deals of the week</h2>
+            <p class="pair__sub">Up to 25% off heaters, backup power and appliances.</p>
+          </div>
+          <ul class="rail">
+            <li v-for="(p, i) in deals" :key="p.id"><StoreProductCard :product="p" :eager="i < 2" /></li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section v-if="featured.data.length" class="section" aria-labelledby="featured-title">
-      <div class="section__head">
-        <div>
-          <p class="eyebrow">Featured collection</p>
-          <h2 id="featured-title" class="section-heading">Harmattan Edit</h2>
-        </div>
-        <NuxtLink to="/collections/harmattan-edit" class="link">View the collection</NuxtLink>
+    <!-- Category index -->
+    <section class="chapter" aria-labelledby="index-title">
+      <div class="pair">
+        <h2 id="index-title" class="pair__title">Shop by category</h2>
+        <p class="pair__sub">Every aisle, across both departments.</p>
       </div>
-      <ul class="rail">
-        <li v-for="(p, i) in featured.data" :key="p.id"><StoreProductCard :product="p" :eager="i < 2" /></li>
+      <nav class="wall" aria-label="All categories">
+        <div v-for="d in DEPARTMENTS" :key="d.handle" class="wall__para" :class="`wall__para--${d.handle}`">
+          <NuxtLink :to="d.to" class="wall__dept"><StoreDeptMark :department="d" :size="26" />{{ d.name }}</NuxtLink>
+          <template v-for="l in wallLinks(d)" :key="l.to">
+            <NuxtLink :to="l.to" class="wall__link">{{ l.label }}</NuxtLink>{{ ' ' }}
+          </template>
+        </div>
+      </nav>
+    </section>
+
+    <!-- Departments -->
+    <section class="chapter" aria-labelledby="depts-title">
+      <div class="pair">
+        <h2 id="depts-title" class="pair__title">Two departments</h2>
+        <p class="pair__sub">One account, one basket and one delivery for both.</p>
+      </div>
+      <ul class="depts">
+        <li v-for="d in departments" :key="d.handle">
+          <NuxtLink :to="d.to" class="shell" :class="`shell--${d.handle}`">
+            <span class="shell__text">
+              <span class="shell__title"><img :src="d.logo.src" :alt="d.name" :width="d.logo.width" :height="d.logo.height" loading="lazy" class="shell__logo"></span>
+              <span class="shell__desc">{{ d.description }}</span>
+              <span class="shell__more">Shop {{ d.name }}</span>
+            </span>
+            <span class="shell__scene" aria-hidden="true">
+              <img v-for="(s, i) in d.scene" :key="s" :src="img(s)" alt="" width="200" height="250" loading="lazy" class="scene-img" :class="`scene-img--${i}`">
+            </span>
+          </NuxtLink>
+        </li>
       </ul>
     </section>
 
-    <section class="section" aria-labelledby="arrivals-title">
-      <div class="section__head">
+    <!-- New in each department -->
+    <section v-for="d in departments" :key="`rail-${d.handle}`" class="chapter chapter--tight" :aria-labelledby="`rail-${d.handle}`">
+      <div class="pair pair--row">
         <div>
-          <p class="eyebrow">Just in</p>
-          <h2 id="arrivals-title" class="section-heading">New arrivals</h2>
+          <h2 :id="`rail-${d.handle}`" class="pair__title">New at {{ d.name }}</h2>
+          <p class="pair__sub">{{ d.short }}</p>
         </div>
-        <NuxtLink to="/shop" class="link">Shop everything</NuxtLink>
+        <UiButton :to="d.to">Shop all</UiButton>
       </div>
-      <StoreProductGrid :products="arrivals.data" />
+      <ul v-if="d.products.value.data.length" class="rail">
+        <li v-for="p in d.products.value.data" :key="p.id"><StoreProductCard :product="p" /></li>
+      </ul>
     </section>
 
-    <section class="band" aria-labelledby="band-title">
-      <div class="band__text">
-        <p class="eyebrow">Our makers</p>
-        <h2 id="band-title" class="section-heading">
-          Twelve workshops.
-          <span class="heading-second">One warehouse in Tema.</span>
-        </h2>
-        <p class="lead">We buy directly from weavers, potters and cooperatives across Ghana, pay on delivery to our warehouse, and ship from there within a day.</p>
-        <NuxtLink to="/about#makers" class="link">Meet the makers</NuxtLink>
+    <!-- Collections -->
+    <section class="chapter" aria-labelledby="projects-title">
+      <div class="pair pair--row">
+        <div>
+          <h2 id="projects-title" class="pair__title">Shop by project</h2>
+          <p class="pair__sub">Ready-made lists for the house, the site and the office.</p>
+        </div>
+        <UiButton to="/collections">All collections</UiButton>
       </div>
-      <div class="band__media" aria-hidden="true">
-        <div class="band__tile" style="background: var(--stage-warm)" />
-        <div class="band__tile" style="background: var(--stage-sage)" />
-        <div class="band__tile" style="background: var(--stage-stone)" />
+      <ul class="projects">
+        <li v-for="c in projects" :key="c.handle">
+          <NuxtLink :to="`/collections/${c.handle}`" class="project">
+            <img :src="img(c.image)" alt="" width="240" height="300" loading="lazy" class="project__img">
+            <span class="project__title">{{ c.title }}</span>
+            <span class="project__desc">{{ c.text }}</span>
+          </NuxtLink>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Promises -->
+    <section class="chapter" aria-labelledby="promises-title">
+      <div class="pair">
+        <h2 id="promises-title" class="pair__title">Why shop at Parwani</h2>
+        <p class="pair__sub">What comes with every order.</p>
+      </div>
+      <ul class="promises">
+        <li v-for="p in promises" :key="p.title" class="glass">
+          <span class="glass__head">
+            <span class="glass__title"><component :is="p.icon" :size="16" :stroke-width="1.8" aria-hidden="true" /> {{ p.title }}</span>
+            <span class="glass__note">{{ p.note }}</span>
+          </span>
+          <span class="glass__text">{{ p.text }}</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Final call -->
+    <section class="final" aria-labelledby="final-title">
+      <h2 id="final-title" class="final__title">Trade prices for plumbers, electricians and contractors.</h2>
+      <p class="final__sub">Bulk orders held at the Casa Sanitro counter in Tema, delivery to site, monthly credit.</p>
+      <div class="hero__actions">
+        <UiButton variant="primary" to="/about#trade">Open a trade account</UiButton>
+        <UiButton to="/about#visit">Visit Tema or Osu</UiButton>
       </div>
     </section>
   </div>
 </template>
 
 <style scoped>
+/* Opening */
 .hero {
-  padding: 72px 0 var(--section-gap);
+  position: relative;
+  padding: 104px 0 0;
+}
+.hero__text {
+  position: relative;
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 20px;
-  max-width: 980px;
-}
-.hero__opening {
-  font-size: var(--fs-title);
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  color: var(--ink-2);
 }
 .hero__title {
+  text-wrap: balance;
+  font-size: 64px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: var(--ink);
+  font-feature-settings: 'liga' 0, 'ss02', 'ss08';
+}
+.hero__lead {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  max-width: 460px;
+}
+.hero__actions {
   display: flex;
-  flex-direction: column;
-}
-.hero__cta {
-  margin-top: 12px;
-}
-.section {
-  padding-bottom: var(--section-gap);
-}
-.section__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
   gap: 16px;
-  margin-bottom: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.hero__utility {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  font-family: var(--font-utility);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.017em;
+}
+.hero__utility a {
+  color: var(--ink-2);
+  border-radius: 4px;
+}
+.hero__utility a:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* Luminous demonstration frame */
+.frame {
+  position: relative;
+  margin: 72px auto 0;
+  max-width: 1204px;
+  padding: 8px;
+  border-radius: 19px;
+  background: #f5f5f5;
+  border: 1px solid var(--hairline);
+  box-shadow: 0 20px 60px rgba(15, 16, 20, 0.06), inset 0 1px 0 0 #ffffff;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+.frame__window {
+  border-radius: 12px;
+  background: var(--paper);
+  padding: 24px;
+  border: 1px solid var(--hairline);
+}
+
+/* Chapters and heading pairs */
+.chapter {
+  padding-top: 128px;
+}
+.chapter--tight {
+  padding-top: 96px;
+}
+.pair {
+  margin-bottom: 40px;
+}
+.pair--row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
   flex-wrap: wrap;
 }
-.section__head .eyebrow {
-  margin-bottom: 6px;
+.frame .pair {
+  margin-bottom: 24px;
 }
+.frame .pair__title {
+  color: var(--deal);
+}
+.pair__title,
+.pair__sub {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.005em;
+}
+.pair__title {
+  color: var(--ink);
+}
+.pair__sub {
+  color: var(--ink-3);
+}
+
+/* Rails */
 .rail {
   list-style: none;
   margin: 0;
-  padding: 0 0 8px;
+  padding: 0 0 4px;
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(220px, 1fr);
-  gap: var(--gutter);
+  grid-auto-columns: minmax(200px, 1fr);
+  gap: 16px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #d4d4d7 transparent;
 }
 .rail > li {
   scroll-snap-align: start;
-  min-width: 220px;
+  min-width: 200px;
+  max-width: 260px;
 }
-.band {
-  background: var(--putty);
-  border-radius: var(--radius);
-  padding: clamp(24px, 5vw, 56px);
+
+/* Category wall */
+.wall {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.wall__para {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.0083em;
+  max-width: 1000px;
+}
+.wall__dept {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: 16px;
+  vertical-align: -4px;
+}
+.wall__para--casa-sanitro .wall__dept {
+  color: var(--sanitro);
+}
+.wall__para--electrowe .wall__dept {
+  color: var(--electrowe);
+}
+.wall__link {
+  color: var(--ink-2);
+  margin-right: 0.45em;
+}
+.wall__link:hover,
+.wall__dept:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* Department shells */
+.depts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 40px;
-  align-items: center;
 }
-.band__text {
+.shell {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  min-height: 460px;
+  border-radius: 12px;
+  background: var(--shell-bg);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shell-shadow);
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
 }
-.band__text .section-heading {
+.shell:hover {
+  text-decoration: none;
+  border-color: rgba(11, 12, 14, 0.14);
+}
+.shell__text {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
+  gap: 10px;
+  padding: 24px 24px 0;
+  max-width: 460px;
 }
-.band__text .lead {
+.shell__title {
+  display: block;
+  margin: -6px 0 4px -6px; /* the logo files carry a little built-in padding */
+}
+.shell__logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(280px, 100%);
+  max-height: 72px;
+}
+.shell__desc {
+  font-size: 14px;
+  line-height: 1.6;
   color: var(--ink-2);
 }
-.band__media {
+.shell__more {
+  font-family: var(--font-utility);
+  font-size: 12px;
+  font-weight: 400;
+}
+.shell--casa-sanitro .shell__more {
+  color: var(--sanitro);
+}
+.shell--electrowe .shell__more {
+  color: var(--electrowe);
+}
+.shell__scene {
+  position: relative;
+  flex: 1;
+  margin-top: 24px;
+  mask-image: linear-gradient(#000 60%, transparent);
+  -webkit-mask-image: linear-gradient(#000 60%, transparent);
+}
+.shell--casa-sanitro .shell__scene {
+  background: radial-gradient(60% 70% at 50% 60%, rgba(0, 0, 0, 0.05), transparent 70%);
+}
+.shell--electrowe .shell__scene {
+  background: radial-gradient(60% 70% at 50% 60%, rgba(0, 0, 0, 0.05), transparent 70%);
+}
+.scene-img {
+  position: absolute;
+  width: 34%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--hairline);
+  box-shadow: 0 18px 36px rgba(15, 16, 20, 0.14);
+}
+.scene-img--0 {
+  left: 8%;
+  top: 22%;
+  transform: rotate(-5deg);
+}
+.scene-img--1 {
+  left: 33%;
+  top: 6%;
+  z-index: 1;
+  width: 36%;
+}
+.scene-img--2 {
+  right: 8%;
+  top: 24%;
+  transform: rotate(5deg);
+}
+
+/* Collections */
+.projects {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: 2fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: var(--gutter);
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 6px 20px;
+  border-radius: 12px;
+  background: var(--shell-bg);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shell-shadow);
+  color: inherit;
+  text-decoration: none;
+}
+.project:hover {
+  text-decoration: none;
+  border-color: rgba(11, 12, 14, 0.16);
+}
+.project__img {
+  width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
 }
-.band__tile {
-  border-radius: var(--radius);
+.project__title {
+  padding: 0 12px;
+  font-size: 14px;
+  color: var(--ink);
 }
-.band__tile:first-child {
-  grid-row: span 2;
+.project__desc {
+  padding: 0 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+/* Promises: smoked glass cards */
+.promises {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.glass {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--glass-bg);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--glass-shadow);
+}
+.glass__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.glass__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.glass__note {
+  font-family: var(--font-utility);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+.glass__text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* Final call */
+.final {
+  padding-top: 160px;
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.final__title {
+  text-wrap: balance;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.final__sub {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-3);
+  margin-bottom: 16px;
+}
+
+@media (max-width: 1024px) {
+  .projects,
+  .promises {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .depts {
+    gap: 16px;
+  }
 }
 @media (max-width: 860px) {
   .hero {
-    padding-top: 40px;
+    padding-top: 64px;
   }
-  .display {
-    font-size: 44px;
+  .hero__title {
+    font-size: 40px;
   }
-  .band {
+  .depts {
+    grid-template-columns: 1fr;
+  }
+  .shell {
+    min-height: 400px;
+  }
+  .wall__para {
+    font-size: 20px;
+  }
+  .chapter {
+    padding-top: 88px;
+  }
+  .chapter--tight {
+    padding-top: 72px;
+  }
+  .frame__window {
+    padding: 16px;
+  }
+}
+@media (max-width: 560px) {
+  .projects,
+  .promises {
     grid-template-columns: 1fr;
   }
 }

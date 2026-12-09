@@ -31,6 +31,13 @@
   /* Accent — small links and markers only, never a filled button or a background */
   --orange: #f54e00; /* dots and markers only */
   --orange-text: #b83a00; /* link text: darkened from #c94000 to pass 4.5:1 on every surface, putty and control included */
+  /* Departments — marks, tinted panels and department labels. Text colours pass 4.5:1 on paper and on their tint. */
+  --sanitro: #1d5fa6; /* Casa Sanitro text and marks */
+  --sanitro-mark: #2f74c0;
+  --sanitro-tint: #e2e9f2;
+  --electrowe: #7a5600; /* Electrowe text */
+  --electrowe-mark: #f2c230; /* yellow mark, ink icon on top */
+  --electrowe-tint: #f5edcf;
   /* Status */
   --ok: #3f8f5a;
   --ok-text: #2a6e43; /* darkened from #2f7a4a for 4.5:1 on hover rows */

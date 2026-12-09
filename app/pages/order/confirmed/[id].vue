@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { StoreOrderData } from '~/components/store/OrderView.vue'
 
-useSeoMeta({ title: 'Order confirmed · Kola Market', robots: 'noindex' })
+useSeoMeta({ title: 'Order confirmed · Parwani', robots: 'noindex' })
 const route = useRoute()
 const order = ref<StoreOrderData | null>(null)
 const failed = ref(false)

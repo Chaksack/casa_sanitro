@@ -1,0 +1,50 @@
+import { a as defineValidatedHandler } from '../../../../_/api.mjs';
+import { r as requireAdmin } from '../../../../_/auth.mjs';
+import { u as useDb, as as shippingProfile, n as notFound, c as conflict, m as product, a0 as shippingOption } from '../../../../nitro/nitro.mjs';
+import { a as audit } from '../../../../_/audit.mjs';
+import { and, eq, isNull } from 'drizzle-orm';
+import { i as idParamSchema } from '../../../../_/common.mjs';
+import 'zod';
+import '../../../../_/crypto.mjs';
+import 'node:crypto';
+import '../../../../_/roles.mjs';
+import 'unhead/server';
+import 'vue';
+import 'unhead/legacy';
+import 'unhead/plugins';
+import 'node:http';
+import 'node:https';
+import 'node:events';
+import 'node:buffer';
+import 'node:fs';
+import 'node:path';
+import 'nostics';
+import 'uint8array-extras';
+import '@neondatabase/serverless';
+import 'drizzle-orm/neon-http';
+import 'drizzle-orm/neon-serverless';
+import 'drizzle-orm/node-postgres';
+import 'pg';
+import 'ws';
+import 'drizzle-orm/pg-core';
+import 'ulid';
+import 'resend';
+import 'node:url';
+import 'ipx';
+
+const _id__delete = defineValidatedHandler({ params: idParamSchema }, async (event, { params }) => {
+  const actor = await requireAdmin(event, "admin");
+  const db = useDb();
+  const [profile] = await db.select().from(shippingProfile).where(and(eq(shippingProfile.id, params.id), isNull(shippingProfile.deletedAt)));
+  if (!profile) throw notFound("Shipping profile");
+  if (profile.type !== "custom") throw conflict(`The ${profile.name} profile is built in and can't be deleted`);
+  const [usedByProduct] = await db.select({ id: product.id }).from(product).where(and(eq(product.shippingProfileId, params.id), isNull(product.deletedAt))).limit(1);
+  const [usedByOption] = await db.select({ id: shippingOption.id }).from(shippingOption).where(and(eq(shippingOption.shippingProfileId, params.id), isNull(shippingOption.deletedAt))).limit(1);
+  if (usedByProduct || usedByOption) throw conflict("Products or shipping options still use this profile");
+  await db.update(shippingProfile).set({ deletedAt: /* @__PURE__ */ new Date() }).where(eq(shippingProfile.id, params.id));
+  await audit(event, actor, "shipping_profile.deleted", "shipping_profile", params.id);
+  return { id: params.id, deleted: true };
+});
+
+export { _id__delete as default };
+//# sourceMappingURL=_id_.delete.mjs.map

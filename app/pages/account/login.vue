@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { loginSchema } from '#shared/schemas/auth'
 
-useSeoMeta({ title: 'Sign in · Kola Market', robots: 'noindex' })
+useSeoMeta({ title: 'Sign in · Parwani', robots: 'noindex' })
 const route = useRoute()
 const { login } = useCustomer()
 const form = reactive({ email: '', password: '' })

@@ -61,7 +61,7 @@ async function submitFulfill() {
 // ── Ship ────────────────────────────────────────────────────────────────
 const shipTarget = ref<string | null>(null)
 const shipOpen = computed({ get: () => Boolean(shipTarget.value), set: (v) => !v && (shipTarget.value = null) })
-const shipForm = reactive({ number: '', carrier: 'Kola Dispatch', url: '' })
+const shipForm = reactive({ number: '', carrier: 'Parwani Dispatch', url: '' })
 async function submitShip() {
   const tracking = shipForm.number ? [{ number: shipForm.number, carrier: shipForm.carrier || null, url: shipForm.url || null }] : []
   if ((await act(`fulfillments/${shipTarget.value}/ship`, { tracking }, 'Marked as shipped')) !== null) {

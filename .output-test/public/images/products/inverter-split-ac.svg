@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Split air conditioner indoor and outdoor units">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f6f6"/><stop offset="1" stop-color="#e4e4e4"/></linearGradient>
+<linearGradient id="chrome" x1="0" x2="1"><stop offset="0" stop-color="#7f8389"/><stop offset=".3" stop-color="#f5f6f7"/><stop offset=".55" stop-color="#aeb2b8"/><stop offset=".78" stop-color="#eceef0"/><stop offset="1" stop-color="#777b81"/></linearGradient>
+<linearGradient id="chromeV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f7f8"/><stop offset=".45" stop-color="#b3b7bd"/><stop offset=".7" stop-color="#e6e8ea"/><stop offset="1" stop-color="#7c8086"/></linearGradient>
+<linearGradient id="white" x1="0" x2="1"><stop offset="0" stop-color="#e2e2dd"/><stop offset=".35" stop-color="#ffffff"/><stop offset="1" stop-color="#ebebe6"/></linearGradient>
+<linearGradient id="whiteV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3e3de"/></linearGradient>
+<linearGradient id="whiteSide" x1="0" x2="1"><stop offset="0" stop-color="#d9d9d3"/><stop offset="1" stop-color="#c7c7c0"/></linearGradient>
+<linearGradient id="black" x1="0" x2="1"><stop offset="0" stop-color="#141417"/><stop offset=".5" stop-color="#34353b"/><stop offset="1" stop-color="#18181b"/></linearGradient>
+<linearGradient id="blackV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3b41"/><stop offset="1" stop-color="#141417"/></linearGradient>
+<linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9eaec"/><stop offset=".5" stop-color="#c9ccd0"/><stop offset="1" stop-color="#a9adb3"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2c31"/><stop offset=".55" stop-color="#121316"/><stop offset="1" stop-color="#25272c"/></linearGradient>
+<linearGradient id="motor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b8fd1"/><stop offset=".35" stop-color="#8db4e6"/><stop offset=".7" stop-color="#2f62a6"/><stop offset="1" stop-color="#1d4378"/></linearGradient>
+<linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#8a6424"/><stop offset=".4" stop-color="#e3bd6e"/><stop offset="1" stop-color="#9c7230"/></linearGradient>
+<linearGradient id="pipe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8a5b"/><stop offset=".3" stop-color="#8fd0a6"/><stop offset=".65" stop-color="#3c8657"/><stop offset="1" stop-color="#245a39"/></linearGradient>
+<linearGradient id="cable" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4d5d6"/><stop offset="1" stop-color="#9a9c9f"/></linearGradient>
+<linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f3b63"/><stop offset=".5" stop-color="#2f7d8c"/><stop offset="1" stop-color="#f0a35e"/></linearGradient>
+<linearGradient id="desk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9e4f2"/><stop offset="1" stop-color="#7f9cc4"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#fffdf2"/><stop offset=".7" stop-color="#fbf6df"/><stop offset="1" stop-color="#ece7d2"/></radialGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#fff6c8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>
+<radialGradient id="shadow"><stop offset="0" stop-color="#26251e" stop-opacity=".30"/><stop offset="1" stop-color="#26251e" stop-opacity="0"/></radialGradient>
+</defs>
+<radialGradient id="stagelight" cx="50%" cy="48%" r="55%"><stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset=".6" stop-color="#ffffff" stop-opacity=".2"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+<rect width="800" height="1000" fill="url(#bg)"/>
+<rect width="800" height="1000" fill="url(#stagelight)"/>
+<ellipse cx="380" cy="805" rx="280" ry="30" fill="url(#shadow)"/>
+<rect x="110" y="300" width="580" height="190" rx="30" fill="url(#white)" stroke="#b9b8b1" stroke-width="3"/>
+<rect x="110" y="300" width="580" height="40" rx="20" fill="#ffffff" opacity=".7"/>
+<rect x="150" y="452" width="500" height="20" rx="8" fill="#5b5c61"/>
+<rect x="160" y="456" width="480" height="5" fill="#9fa1a6"/>
+<text x="600" y="420" font-family="Inter, Arial, sans-serif" font-size="30" fill="#4aa3df" text-anchor="middle">24°</text>
+<rect x="160" y="590" width="300" height="210" rx="12" fill="url(#white)" stroke="#b9b8b1" stroke-width="3"/>
+<circle cx="280" cy="695" r="80" fill="#e6e6e1" stroke="#c4c3bd" stroke-width="3"/>
+<g stroke="#9a9ea4" stroke-width="3" fill="none"><circle cx="280" cy="695" r="60"/><circle cx="280" cy="695" r="40"/><line x1="200" y1="695" x2="360" y2="695"/><line x1="280" y1="615" x2="280" y2="775"/></g>
+<g stroke="#c4c3bd" stroke-width="4"><line x1="390" y1="620" x2="440" y2="620"/><line x1="390" y1="640" x2="440" y2="640"/><line x1="390" y1="660" x2="440" y2="660"/><line x1="390" y1="680" x2="440" y2="680"/></g>
+<g transform="translate(560 760) rotate(-20)">
+<rect x="-34" y="-70" width="68" height="140" rx="16" fill="url(#white)" stroke="#b9b8b1" stroke-width="3"/>
+<rect x="-22" y="-54" width="44" height="30" rx="4" fill="#cfe6f5"/>
+<g fill="#cfcec8"><circle cx="-12" cy="0" r="6"/><circle cx="12" cy="0" r="6"/><circle cx="-12" cy="22" r="6"/><circle cx="12" cy="22" r="6"/></g>
+<circle cx="0" cy="48" r="9" fill="#f54e00"/>
+</g>
+</svg>

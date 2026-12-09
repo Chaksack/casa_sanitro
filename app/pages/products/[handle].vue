@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Heart } from '@lucide/vue'
 import type { ProductCardData } from '~/components/store/ProductCard.vue'
 import { fromMinor } from '#shared/utils/money'
 import { countryName } from '#shared/utils/countries'
@@ -79,6 +80,14 @@ async function addToCart() {
 }
 
 const activeImage = ref(0)
+const wishlist = useWishlistStore()
+const saved = computed(() => wishlist.ready && wishlist.has(product.value.handle))
+const savePercent = computed(() => {
+  const p = variant.value?.price
+  if (!p?.originalAmount || p.originalAmount <= p.amount) return 0
+  return Math.round(((p.originalAmount - p.amount) / p.originalAmount) * 100)
+})
+const department = computed(() => product.value.categories.map((c) => departmentForCategory(c.handle)).find(Boolean))
 const stockText = computed(() => {
   const v = variant.value
   if (!v) return 'Choose your options'
@@ -100,14 +109,19 @@ const details = computed(() =>
 // SEO + structured data
 const siteUrl = config.public.storeUrl
 useSeoMeta({
-  title: () => product.value.seoTitle || `${product.value.title} · Kola Market`,
+  title: () => product.value.seoTitle || `${product.value.title} · Parwani`,
   description: () => product.value.seoDescription || product.value.subtitle || undefined,
   ogTitle: () => product.value.title,
   ogImage: () => (product.value.thumbnail?.startsWith('http') ? product.value.thumbnail : undefined),
   ogType: 'website',
 })
+const heroImage = computed(() => product.value.images[0]?.url ?? product.value.thumbnail ?? null)
 useHead({
-  link: [{ rel: 'canonical', href: () => `${siteUrl}/products/${product.value.handle}` }],
+  link: [
+    { rel: 'canonical', href: () => `${siteUrl}/products/${product.value.handle}` },
+    // The main product image is the page's largest paint; fetch it ahead of the JS bundles.
+    ...(heroImage.value ? [{ rel: 'preload' as const, as: 'image' as const, href: heroImage.value, fetchpriority: 'high' as const, tagPriority: 'critical' as const }] : []),
+  ],
   script: [
     {
       type: 'application/ld+json',
@@ -119,7 +133,7 @@ useHead({
           description: product.value.description ?? product.value.subtitle ?? undefined,
           image: product.value.images.filter((i) => i.url.startsWith('http')).map((i) => i.url),
           sku: variant.value?.sku ?? undefined,
-          brand: { '@type': 'Brand', name: 'Kola Market' },
+          brand: { '@type': 'Brand', name: 'Parwani' },
           offers: product.value.variants
             .filter((v) => v.price)
             .map((v) => ({
@@ -173,10 +187,17 @@ useHead({
 
       <section class="info">
         <div class="info__head">
+          <NuxtLink v-if="department" :to="department.to" class="pdp-dept" :class="`pdp-dept--${department.handle}`">
+            <StoreDeptMark :department="department" :size="20" />
+            {{ department.name }}
+          </NuxtLink>
           <p v-if="product.collection" class="eyebrow">{{ product.collection.title }}</p>
-          <h1 class="section-heading">{{ product.title }}</h1>
+          <h1 class="section-heading pdp-title">{{ product.title }}</h1>
           <p v-if="product.subtitle" class="muted">{{ product.subtitle }}</p>
-          <p class="lead"><StorePrice :price="variant?.price ?? null" /></p>
+          <p class="lead pdp-price" :class="{ 'pdp-price--deal': savePercent }">
+            <StorePrice :price="variant?.price ?? null" />
+            <span v-if="savePercent" class="pdp-save">Save {{ savePercent }}%</span>
+          </p>
         </div>
 
         <fieldset v-for="o in product.options" :key="o.title" class="opt">
@@ -207,6 +228,16 @@ useHead({
           <UiButton variant="primary" class="buy__btn" :loading="adding" :disabled="!variant || !variant.inStock || !variant.price" @click="addToCart">
             {{ !variant ? 'Unavailable' : !variant.inStock ? 'Sold out' : 'Add to cart' }}
           </UiButton>
+          <button
+            type="button"
+            class="wish-btn"
+            :class="{ 'is-saved': saved }"
+            :aria-pressed="saved"
+            :aria-label="saved ? 'Remove from wishlist' : 'Save to wishlist'"
+            @click="wishlist.toggle(product.handle)"
+          >
+            <Heart :size="18" :stroke-width="1.8" aria-hidden="true" />
+          </button>
         </div>
         <p v-if="addError" class="text-danger" role="alert">{{ addError }}</p>
 
@@ -227,7 +258,7 @@ useHead({
           <details>
             <summary>{{ product.isGiftcard ? 'Delivery' : 'Delivery & returns' }}</summary>
             <p v-if="product.isGiftcard" class="prose">Gift cards are emailed within minutes of payment and never expire.</p>
-            <p v-else class="prose">Standard delivery in Ghana takes 2–4 working days; express delivery in Accra and Tema arrives same or next day. International orders ship in 7–12 working days. Return unworn items within 30 days.</p>
+            <p v-else class="prose">Standard delivery in Ghana takes 2–4 working days; express delivery in Accra and Tema arrives same or next day. International orders ship in 7–12 working days. Large appliances are delivered by van to the room of your choice. Return unused items in their original packaging within 14 days; appliances and electronics carry the manufacturer's warranty.</p>
           </details>
         </div>
       </section>
@@ -243,6 +274,75 @@ useHead({
 </template>
 
 <style scoped>
+.wish-btn {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.wish-btn:hover {
+  border-color: var(--ink);
+}
+.wish-btn.is-saved {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+}
+.wish-btn.is-saved :deep(svg) {
+  fill: currentColor;
+}
+.pdp-title {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.pdp-price {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.pdp-price :deep(.price__was) {
+  font-size: 16px;
+  font-weight: 400;
+}
+.pdp-price--deal :deep(.price__sale) {
+  color: var(--deal);
+}
+.pdp-save {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--deal);
+  color: #ffffff;
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pdp-dept {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin-bottom: 4px;
+  font-size: var(--fs-ui);
+  font-weight: 500;
+}
+.pdp-dept--casa-sanitro {
+  color: var(--sanitro);
+}
+.pdp-dept--electrowe {
+  color: var(--electrowe);
+}
 .pdp {
   padding-top: 24px;
 }
@@ -334,9 +434,10 @@ useHead({
   background: var(--putty-inset);
 }
 .pill.is-selected {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
+  background: var(--key);
+  border-color: var(--key);
+  color: var(--key-text);
+  box-shadow: var(--key-shadow);
 }
 .pill.is-soldout:not(.is-selected) {
   color: var(--ink-3);

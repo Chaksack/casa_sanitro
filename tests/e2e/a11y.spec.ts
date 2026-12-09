@@ -14,14 +14,17 @@ async function scan(page: Page, path: string, heading?: RegExp | string) {
 
 test.describe('storefront accessibility', () => {
   for (const [path, heading] of [
-    ['/', /Made slowly/],
+    ['/', /Fit it, wire it, plug it in/],
     ['/shop', 'Shop'],
     ['/collections', 'Collections'],
-    ['/products/adinkra-linen-shirt', 'Adinkra Linen Shirt'],
+    ['/categories/casa-sanitro', 'Casa Sanitro'],
+    ['/categories/electrowe', 'Electrowe'],
+    ['/products/smart-touch-switch', 'Smart Wi-Fi Touch Switch'],
     ['/cart', 'Cart'],
     ['/checkout', 'Checkout'],
     ['/account/login', 'Sign in'],
     ['/order/lookup', 'Find an order'],
+    ['/wishlist', 'Wishlist'],
   ] as const) {
     test(`${path} @mobile`, async ({ page }) => scan(page, path, heading))
   }

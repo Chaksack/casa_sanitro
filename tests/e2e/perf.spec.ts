@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test'
  * Core Web Vitals on the production build under Lighthouse-style mobile throttling
  * (4x CPU, ~1.6 Mbps / 150ms RTT). Budgets match Lighthouse's "good" thresholds.
  */
-for (const path of ['/', '/products/adinkra-linen-shirt']) {
+for (const path of ['/', '/products/smart-touch-switch']) {
   test(`web vitals ${path} @perf`, async ({ page, browserName }) => {
     test.skip(browserName !== 'chromium', 'CDP throttling is Chromium-only')
     const cdp = await page.context().newCDPSession(page)

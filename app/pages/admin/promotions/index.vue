@@ -181,7 +181,7 @@ async function onCampaignMenu(c: Campaign, action: string) {
       <form id="camp-form" class="stack" style="--stack-gap: 12px" @submit.prevent="saveCampaign">
         <div class="form-grid">
           <UiInput v-model="camp.name" label="Name" required />
-          <UiInput v-model="camp.identifier" label="Identifier" mono placeholder="harmattan-2026" />
+          <UiInput v-model="camp.identifier" label="Identifier" mono placeholder="year-end-2026" />
         </div>
         <UiInput v-model="camp.description" label="Description" />
         <div class="form-grid">

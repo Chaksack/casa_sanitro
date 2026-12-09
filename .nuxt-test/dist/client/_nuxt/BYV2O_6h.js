@@ -1,0 +1,1 @@
+import{t as e}from"./DGG1P0wK.js";import"./BWZm6gEG.js";import{r as t}from"./DNeCy1Oi.js";import{B as n,d as r,x as i}from"./C-jwT2yh.js";var a=i({__name:`publishable-keys`,setup(i){return t({title:`Publishable API keys · Settings`}),(t,i)=>{let a=e;return n(),r(a,{type:`publishable`})}}});export{a as default};

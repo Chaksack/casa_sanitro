@@ -5,7 +5,7 @@ import { countryName } from '#shared/utils/countries'
 import { configValue } from '#shared/utils/config'
 import { emailSchema } from '#shared/schemas/common'
 
-useSeoMeta({ title: 'Checkout · Kola Market', robots: 'noindex' })
+useSeoMeta({ title: 'Checkout · Parwani', robots: 'noindex' })
 
 interface ShippingOption {
   id: string

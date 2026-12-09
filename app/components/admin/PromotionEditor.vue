@@ -200,7 +200,7 @@ const ruleTitle = { condition: 'Conditions · the cart must match', target: 'Tar
         <UiCard title="Discount">
           <div class="stack" style="--stack-gap: 14px">
             <div class="form-grid">
-              <UiInput v-model="form.code" label="Code" mono required :error="errors.code" placeholder="HARMATTAN10" hint="Customers type this at checkout" />
+              <UiInput v-model="form.code" label="Code" mono required :error="errors.code" placeholder="PARWANI10" hint="Customers type this at checkout" />
               <UiSelect v-model="form.type" label="Type" :options="[{ value: 'standard', label: 'Standard discount' }, { value: 'buyget', label: 'Buy X, get Y' }]" />
             </div>
             <div class="form-grid">

@@ -1,0 +1,56 @@
+import { a as defineValidatedHandler } from '../../../../_/api.mjs';
+import { r as rateLimit } from '../../../../_/rate-limit.mjs';
+import { u as useDb, h as user, a as apiError } from '../../../../nitro/nitro.mjs';
+import { v as verifyPasswordConstantTime } from '../../../../_/password.mjs';
+import { f as fullName, s as setSessionActor } from '../../../../_/auth.mjs';
+import { a as audit } from '../../../../_/audit.mjs';
+import { and, eq, isNull } from 'drizzle-orm';
+import { l as loginSchema } from '../../../../_/auth2.mjs';
+import 'zod';
+import 'unhead/server';
+import 'vue';
+import 'unhead/legacy';
+import 'unhead/plugins';
+import 'node:http';
+import 'node:https';
+import 'node:events';
+import 'node:buffer';
+import 'node:fs';
+import 'node:path';
+import 'node:crypto';
+import 'nostics';
+import 'uint8array-extras';
+import '@neondatabase/serverless';
+import 'drizzle-orm/neon-http';
+import 'drizzle-orm/neon-serverless';
+import 'drizzle-orm/node-postgres';
+import 'pg';
+import 'ws';
+import 'drizzle-orm/pg-core';
+import 'ulid';
+import 'resend';
+import 'node:url';
+import 'ipx';
+import '../../../../_/password2.mjs';
+import '@adonisjs/hash';
+import '@adonisjs/hash/drivers/scrypt';
+import '../../../../_/crypto.mjs';
+import '../../../../_/roles.mjs';
+import '../../../../_/common.mjs';
+
+const login_post = defineValidatedHandler({ body: loginSchema }, async (event, { body }) => {
+  await rateLimit(event, "admin-login", 10, 300);
+  await rateLimit(event, "admin-login-email", 10, 900, body.email);
+  const db = useDb();
+  const [row] = await db.select().from(user).where(and(eq(user.email, body.email), isNull(user.deletedAt)));
+  const ok = await verifyPasswordConstantTime(row == null ? void 0 : row.passwordHash, body.password);
+  if (!row || !ok) throw apiError(401, "invalid_credentials", "Email or password is incorrect");
+  await db.update(user).set({ lastLoginAt: /* @__PURE__ */ new Date() }).where(eq(user.id, row.id));
+  const admin = { id: row.id, email: row.email, name: fullName(row.firstName, row.lastName), role: row.role };
+  await setSessionActor(event, "admin", admin);
+  await audit(event, { type: "user", ...admin }, "auth.login", "user", row.id);
+  return { user: admin };
+});
+
+export { login_post as default };
+//# sourceMappingURL=login.post.mjs.map

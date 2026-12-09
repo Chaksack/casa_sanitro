@@ -36,9 +36,12 @@ pnpm dev                        # http://localhost:3000
 Sign in to `/admin` with `ADMIN_SEED_EMAIL` / `ADMIN_SEED_PASSWORD`. Demo customers (for example
 `ama.owusu@example.com`) sign in at `/account/login` with `kola-demo-1234`.
 
-The seed creates the Kola Market demo store: four regions (Ghana GHS with 15% inclusive VAT, West
-Africa USD, Europe EUR, UK GBP), five sales channels, two locations, eight products, customers, orders
-in every status, and the `HARMATTAN10` promotion. `pnpm db:reset` drops everything and reseeds.
+The seed creates the Parwani demo store, which has two departments: Casa Sanitro (plumbing and
+electrical) and Electrowe (electronics and appliances). Each department is a top-level category, so
+`/categories/casa-sanitro` and `/categories/electrowe` are its pages; their theme and navigation live
+in `app/utils/departments.ts`. The seed also sets up four regions (Ghana GHS with 15% inclusive VAT,
+West Africa USD, Europe EUR, UK GBP), five sales channels, two locations, four collections, twenty
+products with sample images, customers, orders in every status, and the `PARWANI10` promotion. `pnpm db:reset` drops everything and reseeds.
 
 ### Environment variables
 

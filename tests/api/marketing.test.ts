@@ -34,7 +34,7 @@ describe.skipIf(!hasServer)('promotions in the cart', () => {
   it('an admin-created collection promotion applies to matching items only, and respects its usage limit', async () => {
     const admin = await adminClient()
     const collections = await admin.get<{ data: { id: string; handle: string }[] }>('/api/admin/collections')
-    const home = collections.body.data.find((x) => x.handle === 'home-and-table')!
+    const home = collections.body.data.find((x) => x.handle === 'home-comfort')!
     const code = `HOME${suffix()}`
     const created = await admin.post<{ promotion: { id: string } }>('/api/admin/promotions', {
       code,
@@ -54,12 +54,12 @@ describe.skipIf(!hasServer)('promotions in the cart', () => {
 
     const c = await store()
     const cart = (await c.post<{ cart: { id: string } }>('/api/store/carts', {})).body.cart
-    await c.post(`/api/store/carts/${cart.id}/line-items`, { variantId: await variantId(c, 'woven-market-basket'), quantity: 1 })
-    await c.post(`/api/store/carts/${cart.id}/line-items`, { variantId: await variantId(c, 'shea-body-butter-250ml'), quantity: 1 })
+    await c.post(`/api/store/carts/${cart.id}/line-items`, { variantId: await variantId(c, 'standing-fan'), quantity: 1 })
+    await c.post(`/api/store/carts/${cart.id}/line-items`, { variantId: await variantId(c, 'led-panel-light-18w'), quantity: 1 })
     const applied = await c.post<{ cart: { promotions: { code: string; amount: number }[]; items: { title: string; discountTotal: number }[] } }>(`/api/store/carts/${cart.id}/promotions`, { code: code.toLowerCase() })
     expect(applied.status).toBe(200)
     expect(applied.body.cart.promotions[0]).toMatchObject({ code, amount: 5200 })
-    expect(applied.body.cart.items.find((i) => i.title === 'Shea Body Butter 250ml')!.discountTotal).toBe(0)
+    expect(applied.body.cart.items.find((i) => i.title === 'LED Panel Light 18W')!.discountTotal).toBe(0)
 
     // Exhaust the single use, then a new cart is refused
     await admin.post(`/api/admin/promotions/${created.body.promotion.id}`, { code, status: 'active', applicationType: 'percentage', value: 2000, targetType: 'items', usageLimit: 1, rules: [] })
@@ -68,7 +68,7 @@ describe.skipIf(!hasServer)('promotions in the cart', () => {
     const { eq } = await import('drizzle-orm')
     await db().update(t.promotion).set({ usageCount: 1 }).where(eq(t.promotion.id, created.body.promotion.id))
     const cart2 = (await c.post<{ cart: { id: string } }>('/api/store/carts', {})).body.cart
-    await c.post(`/api/store/carts/${cart2.id}/line-items`, { variantId: await variantId(c, 'woven-market-basket'), quantity: 1 })
+    await c.post(`/api/store/carts/${cart2.id}/line-items`, { variantId: await variantId(c, 'standing-fan'), quantity: 1 })
     const refused = await c.post<{ message: string }>(`/api/store/carts/${cart2.id}/promotions`, { code })
     expect(refused.status).toBe(400)
     expect(refused.body.message).toBe('This code has been fully redeemed')
@@ -84,20 +84,20 @@ describe.skipIf(!hasServer)('price lists', () => {
     const admin = await adminClient()
     const group = await admin.post<{ group: { id: string } }>('/api/admin/customer-groups', { name: `Trade ${suffix()}` })
     const list = await admin.post<{ priceList: { id: string } }>('/api/admin/price-lists', { title: 'Trade pricing', type: 'override' })
-    const pot = (await admin.get<{ data: { id: string; title: string }[] }>('/api/admin/variants?q=Pour-Over')).body.data[0]!
+    const pot = (await admin.get<{ data: { id: string; title: string }[] }>('/api/admin/variants?q=Microwave')).body.data[0]!
     await admin.post(`/api/admin/price-lists/${list.body.priceList.id}`, { title: 'Trade pricing', type: 'override', status: 'active', customerGroupIds: [group.body.group.id] })
     const set = await admin.post<{ priceList: { prices: { amount: number; baseAmount: number }[] } }>(`/api/admin/price-lists/${list.body.priceList.id}/prices`, { prices: [{ variantId: pot.id, currencyCode: 'GHS', amount: 70000 }] })
     expect(set.body.priceList.prices[0]).toMatchObject({ amount: 70000, baseAmount: 89000 })
 
     const shopper = await store()
-    const anon = await shopper.get<{ product: { variants: { id: string; price: { amount: number } }[] } }>('/api/store/products/ceramic-pour-over-set')
+    const anon = await shopper.get<{ product: { variants: { id: string; price: { amount: number } }[] } }>('/api/store/products/microwave-oven-25l')
     expect(anon.body.product.variants.find((v) => v.id === pot.id)!.price.amount).toBe(89000)
 
     const email = uniqueEmail('trade')
     await shopper.post('/api/store/customers', { email, password: 'trade-pass-123', firstName: 'Trade' })
     const me = (await admin.get<{ data: { id: string }[] }>(`/api/admin/customers?q=${encodeURIComponent(email)}`)).body.data[0]!
     await admin.post(`/api/admin/customer-groups/${group.body.group.id}/customers`, { add: [me.id] })
-    const member = await shopper.get<{ product: { variants: { id: string; price: { amount: number; priceListType: string } }[] } }>('/api/store/products/ceramic-pour-over-set')
+    const member = await shopper.get<{ product: { variants: { id: string; price: { amount: number; priceListType: string } }[] } }>('/api/store/products/microwave-oven-25l')
     expect(member.body.product.variants.find((v) => v.id === pot.id)!.price).toMatchObject({ amount: 70000, priceListType: 'override' })
   })
 })

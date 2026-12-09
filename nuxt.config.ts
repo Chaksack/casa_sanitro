@@ -36,7 +36,7 @@ export default defineNuxtConfig({
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap',
+          href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap',
         },
       ],
     },
@@ -114,6 +114,7 @@ export default defineNuxtConfig({
     '/collections/**': { isr: 300 },
     '/categories/**': { isr: 300 },
     '/cart': { ssr: true, isr: false },
+    '/wishlist': { ssr: false },
     '/checkout': { ssr: false },
     '/account': { ssr: false },
     '/account/**': { ssr: false },

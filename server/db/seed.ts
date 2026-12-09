@@ -1,5 +1,5 @@
 /**
- * `pnpm db:seed`: creates the "Kola Market" demo store. Runs in one transaction and refuses to run
+ * `pnpm db:seed`: creates the "Parwani" demo store (departments: Casa Sanitro and Electrowe). Runs in one transaction and refuses to run
  * twice (use `pnpm db:reset` to start over).
  */
 import 'dotenv/config'
@@ -45,60 +45,157 @@ interface ProductSeed {
   giftcard?: boolean
   weight?: number
   material?: string
+  /** ISO 3166-1 alpha-2 country of manufacture. */
+  origin?: string
+}
+
+/** Prices in other currencies from a GHS price (minor units), rounded to whole units. */
+function fx(ghs: number[]): Record<Cur, number[]> {
+  const round = (n: number) => Math.max(100, Math.round(n / 100) * 100)
+  return {
+    GHS: ghs,
+    USD: ghs.map((g) => round(g / 11.5)),
+    EUR: ghs.map((g) => round((g / 11.5) * 0.92)),
+    GBP: ghs.map((g) => round((g / 11.5) * 0.79)),
+  }
 }
 
 const PRODUCTS: ProductSeed[] = [
+  // ── Plumbing ─────────────────────────────────────────────────────────
   {
-    title: 'Kente Weave Tote',
-    handle: 'kente-weave-tote',
-    subtitle: 'Handwoven in Bonwire',
+    title: 'Single-Lever Basin Mixer',
+    handle: 'basin-mixer-tap',
+    subtitle: 'Ceramic cartridge, 5-year warranty',
     description:
-      'A structured tote cut from strip-woven kente cloth, lined in cotton canvas with a leather base. Each strip is woven on a narrow loom in Bonwire, so no two bags carry quite the same pattern.',
-    type: 'Accessories',
-    collection: 'harmattan-edit',
-    categories: ['bags'],
-    tags: ['handmade', 'kente'],
-    options: [{ title: 'Colour', values: ['Gold', 'Indigo'] }],
+      'A solid brass basin mixer with a 35mm ceramic cartridge that turns smoothly for years. Comes with flexible hoses, a pop-up waste and fixings, and works on low-pressure systems from 0.5 bar.',
+    type: 'Plumbing',
+    collection: 'trade-essentials',
+    categories: ['taps-mixers'],
+    tags: ['bathroom', 'brass'],
+    options: [{ title: 'Finish', values: ['Chrome', 'Matte black'] }],
     prices: { GHS: [45000], USD: [3900], EUR: [3600], GBP: [3100] },
     stock: [
       [24, 6],
       [18, 4],
     ],
-    weight: 650,
-    material: 'Cotton, leather',
+    weight: 1400,
+    material: 'Brass',
+    origin: 'it',
   },
   {
-    title: 'Shea Body Butter 250ml',
-    handle: 'shea-body-butter-250ml',
-    subtitle: 'Unrefined, from Tamale cooperatives',
+    title: 'PPR Pipe, 4m',
+    handle: 'ppr-pipe-4m',
+    subtitle: 'PN20, hot and cold water',
     description:
-      'Grade A unrefined shea butter, whipped with a little coconut oil so it melts on contact. Sourced from women-led cooperatives in the Northern Region.',
-    type: 'Beauty',
-    collection: 'harmattan-edit',
-    categories: ['beauty'],
-    tags: ['natural', 'shea'],
-    options: [{ title: 'Scent', values: ['Unscented', 'Lemongrass', 'Frankincense'] }],
+      'Polypropylene random copolymer pipe for hot and cold water supply, rated PN20. Heat-fused joints never corrode or scale, so it is the standard for new builds and re-pipes.',
+    type: 'Plumbing',
+    collection: 'trade-essentials',
+    categories: ['pipes-fittings'],
+    tags: ['ppr', 'water-supply'],
+    options: [{ title: 'Diameter', values: ['20mm', '25mm'] }],
+    prices: { GHS: [9500, 17000], USD: [900, 1600], EUR: [850, 1500], GBP: [750, 1300] },
+    stock: [
+      [80, 20],
+      [40, 10],
+    ],
+    weight: 1600,
+    material: 'PP-R',
+    origin: 'tr',
+  },
+  {
+    title: 'Instant Electric Shower Heater',
+    handle: 'instant-shower-heater',
+    subtitle: 'Hot water on demand, no tank',
+    description:
+      'Heats water as it flows, so there is no tank to wait for. Built-in pressure and thermal cut-outs, a five-mode shower head and an IPX4 rating. Needs a dedicated circuit; we can arrange installation.',
+    type: 'Plumbing',
+    collection: 'trade-essentials',
+    categories: ['pumps-water-heaters'],
+    tags: ['bathroom', 'water-heater'],
+    options: [{ title: 'Power', values: ['4.5kW', '5.5kW'] }],
+    prices: { GHS: [52000], USD: [4500], EUR: [4200], GBP: [3600] },
+    stock: [
+      [11, 2],
+      [5, 1],
+    ],
+    weight: 1900,
+    origin: 'cn',
+  },
+  {
+    title: 'Booster Water Pump',
+    handle: 'booster-water-pump',
+    subtitle: 'Automatic pressure control',
+    description:
+      'A self-priming peripheral pump with an automatic pressure switch: it starts when a tap opens and stops when it closes. Brass impeller, copper-wound motor, quiet enough for indoor use.',
+    type: 'Plumbing',
+    collection: 'trade-essentials',
+    categories: ['pumps-water-heaters'],
+    tags: ['pump', 'water-supply'],
+    options: [{ title: 'Power', values: ['0.5HP', '1HP'] }],
+    prices: fx([98000, 145000]),
+    stock: [
+      [9, 2],
+      [6, 1],
+    ],
+    weight: 9500,
+    origin: 'it',
+  },
+  {
+    title: 'Close-Coupled WC Suite',
+    handle: 'close-coupled-wc',
+    subtitle: 'Dual flush, soft-close seat',
+    description:
+      'Vitreous china pan and cistern with a 3/6 litre dual flush, a soft-close seat and all the fittings you need. Rimless bowl for easier cleaning.',
+    type: 'Plumbing',
+    collection: null,
+    categories: ['sanitaryware'],
+    tags: ['bathroom', 'sanitaryware'],
+    options: [{ title: 'Outlet', values: ['P-trap', 'S-trap'] }],
+    prices: fx([189000]),
+    stock: [
+      [7, 2],
+      [5, 1],
+    ],
+    weight: 32000,
+    material: 'Vitreous china',
+    origin: 'es',
+  },
+
+  // ── Electrical ───────────────────────────────────────────────────────
+  {
+    title: 'LED Panel Light 18W',
+    handle: 'led-panel-light-18w',
+    subtitle: 'Recessed, 1,620 lumens',
+    description:
+      'A slim recessed panel that replaces a 100W fitting at a fifth of the power. Flicker-free driver included, 25,000-hour rated life, fits a 205mm ceiling cut-out.',
+    type: 'Electrical',
+    collection: 'trade-essentials',
+    categories: ['lighting'],
+    tags: ['led', 'energy-saving'],
+    options: [{ title: 'Colour temperature', values: ['3000K', '4000K', '6500K'] }],
     prices: { GHS: [12000], USD: [1200], EUR: [1100], GBP: [950] },
     stock: [
       [120, 30],
       [64, 12],
       [3, 0],
     ],
-    weight: 280,
+    weight: 600,
+    material: 'Aluminium',
+    origin: 'cn',
   },
   {
-    title: 'Adinkra Linen Shirt',
-    handle: 'adinkra-linen-shirt',
-    subtitle: 'Hand-stamped Adinkra symbols',
+    title: 'Smart Wi-Fi Touch Switch',
+    handle: 'smart-touch-switch',
+    subtitle: 'Tempered glass, works with your phone',
     description:
-      'A relaxed camp-collar shirt in mid-weight linen, hand-stamped with Gye Nyame and Sankofa symbols using calabash stamps and badie ink.',
-    type: 'Apparel',
-    collection: 'harmattan-edit',
-    categories: ['shirts'],
-    tags: ['linen', 'adinkra'],
+      'A tempered-glass touch switch that fits a standard wall box. Control it at the wall, from the app or on a schedule. Needs a neutral wire.',
+    type: 'Electrical',
+    collection: null,
+    categories: ['switches-sockets'],
+    tags: ['smart-home', 'switch'],
     options: [
-      { title: 'Size', values: ['S', 'M', 'L', 'XL'] },
-      { title: 'Colour', values: ['Natural', 'Charcoal'] },
+      { title: 'Colour', values: ['White', 'Black', 'Grey', 'Gold'] },
+      { title: 'Type', values: ['1-way', '2-way'] },
     ],
     prices: { GHS: [68000], USD: [5800], EUR: [5400], GBP: [4600] },
     stock: [
@@ -112,87 +209,252 @@ const PRODUCTS: ProductSeed[] = [
       [0, 0],
     ],
     weight: 320,
-    material: 'Linen',
+    material: 'Tempered glass',
+    origin: 'cn',
   },
   {
-    title: 'Ceramic Pour-Over Set',
-    handle: 'ceramic-pour-over-set',
-    subtitle: 'Dripper, carafe and two cups',
+    title: 'Twin & Earth Cable, 100m',
+    handle: 'twin-earth-cable-100m',
+    subtitle: 'Plain copper, PVC sheathed',
     description:
-      'Wheel-thrown stoneware from a studio in Vume. The dripper takes standard #2 filters; the carafe holds 600ml.',
-    type: 'Home',
-    collection: 'home-and-table',
-    categories: ['kitchen'],
-    tags: ['ceramic', 'coffee'],
-    options: [{ title: 'Finish', values: ['Matte white', 'Glazed clay'] }],
-    prices: { GHS: [89000], USD: [7500], EUR: [6900], GBP: [5900] },
+      'Flat twin and earth cable for fixed domestic wiring: lighting circuits on 1.5mm², ring mains on 2.5mm², cookers and showers on 4mm². Full 100m drum, BASEC approved.',
+    type: 'Electrical',
+    collection: 'trade-essentials',
+    categories: ['cables-wiring'],
+    tags: ['copper', 'wiring'],
+    options: [{ title: 'Size', values: ['1.5mm²', '2.5mm²', '4mm²'] }],
+    prices: fx([78000, 115000, 175000]),
     stock: [
-      [14, 3],
-      [9, 2],
+      [30, 6],
+      [26, 5],
+      [12, 2],
     ],
-    weight: 1800,
-    material: 'Stoneware',
+    weight: 11000,
+    material: 'Copper, PVC',
+    origin: 'gb',
   },
   {
-    title: 'Single-Origin Cocoa Nibs',
-    handle: 'single-origin-cocoa-nibs',
-    subtitle: 'Roasted in small batches, Ashanti Region',
+    title: 'Consumer Unit with RCD',
+    handle: 'consumer-unit-rcd',
+    subtitle: 'Metal enclosure, 100A main switch',
     description:
-      'Fermented, sun-dried and lightly roasted cocoa nibs from a single farm near Konongo. Bright, fruity, no sugar added.',
-    type: 'Pantry',
-    collection: 'pantry',
-    categories: ['pantry'],
-    tags: ['cocoa', 'single-origin'],
-    options: [{ title: 'Size', values: ['250g', '500g'] }],
-    prices: { GHS: [9500, 17000], USD: [900, 1600], EUR: [850, 1500], GBP: [750, 1300] },
+      'A metal-clad distribution board with a 100A main switch and a 63A 30mA RCD. Supplied empty, so you choose the MCBs for each circuit.',
+    type: 'Electrical',
+    collection: 'trade-essentials',
+    categories: ['distribution-boards'],
+    tags: ['safety', 'distribution'],
+    options: [{ title: 'Ways', values: ['8-way', '12-way'] }],
+    prices: fx([42000, 58000]),
     stock: [
-      [80, 20],
-      [40, 10],
+      [15, 3],
+      [10, 2],
     ],
-    weight: 300,
+    weight: 4200,
+    material: 'Steel',
+    origin: 'de',
   },
+
+  // ── Electronics: home and kitchen appliances ─────────────────────────
   {
-    title: 'Batik Silk Scarf',
-    handle: 'batik-silk-scarf',
-    subtitle: 'Wax-resist dyed in Aburi',
-    description: 'A 90cm square of habotai silk, wax-resist dyed by hand. Hand-rolled edges.',
-    type: 'Apparel',
-    collection: 'harmattan-edit',
-    categories: ['scarves'],
-    tags: ['silk', 'batik'],
-    options: [{ title: 'Pattern', values: ['Sunrise', 'Lagoon'] }],
-    prices: { GHS: [52000], USD: [4500], EUR: [4200], GBP: [3600] },
-    stock: [
-      [11, 2],
-      [5, 1],
-    ],
-    weight: 80,
-    material: 'Silk',
-  },
-  {
-    title: 'Woven Market Basket',
-    handle: 'woven-market-basket',
-    subtitle: 'Bolga elephant grass, leather handles',
+    title: 'Oscillating Standing Fan',
+    handle: 'standing-fan',
+    subtitle: 'Three speeds, remote and timer',
     description:
-      'The classic Bolgatanga basket: tightly woven elephant grass with a hand-stitched leather handle. Sturdy enough for a full market run.',
-    type: 'Home',
-    collection: 'home-and-table',
-    categories: ['baskets'],
-    tags: ['handmade', 'bolga'],
-    options: [{ title: 'Size', values: ['Small', 'Large'] }],
+      'A quiet pedestal fan with a wide oscillation, three speeds, a 7.5-hour timer and a remote. Height adjusts from 1.1m to 1.35m.',
+    type: 'Home appliances',
+    collection: 'home-comfort',
+    categories: ['home-appliances'],
+    tags: ['cooling', 'fan'],
+    options: [{ title: 'Size', values: ['16-inch', '18-inch'] }],
     prices: { GHS: [26000, 38000], USD: [2200, 3200], EUR: [2000, 3000], GBP: [1800, 2600] },
     stock: [
       [16, 4],
       [10, 3],
     ],
-    weight: 900,
-    material: 'Elephant grass, leather',
+    weight: 5200,
+    origin: 'cn',
   },
   {
-    title: 'Holiday Gift Card',
-    handle: 'holiday-gift-card',
+    title: 'Inverter Split Air Conditioner',
+    handle: 'inverter-split-ac',
+    subtitle: 'Up to 60% less power than fixed-speed',
+    description:
+      'An inverter split unit that slows down instead of switching off, so rooms stay steady and bills stay low. R32 refrigerant, auto-restart after power cuts, wall bracket included. Installation available in Accra and Tema.',
+    type: 'Home appliances',
+    collection: 'home-comfort',
+    categories: ['home-appliances'],
+    tags: ['cooling', 'inverter'],
+    options: [{ title: 'Capacity', values: ['1HP', '1.5HP', '2HP'] }],
+    prices: fx([450000, 560000, 690000]),
+    stock: [
+      [6, 2],
+      [8, 2],
+      [4, 1],
+    ],
+    weight: 38000,
+    origin: 'kr',
+  },
+  {
+    title: 'Microwave Oven 25L',
+    handle: 'microwave-oven-25l',
+    subtitle: 'Grill function, 900W',
+    description:
+      'A 25-litre microwave with a 1,000W grill, ten power levels and auto-cook menus. Stainless interior that wipes clean.',
+    type: 'Kitchen appliances',
+    collection: 'home-comfort',
+    categories: ['kitchen-appliances'],
+    tags: ['kitchen', 'microwave'],
+    options: [{ title: 'Finish', values: ['Silver', 'Black'] }],
+    prices: { GHS: [89000], USD: [7500], EUR: [6900], GBP: [5900] },
+    stock: [
+      [14, 3],
+      [9, 2],
+    ],
+    weight: 14500,
+    origin: 'tr',
+  },
+  {
+    title: 'Chest Freezer',
+    handle: 'chest-freezer',
+    subtitle: 'Holds temperature for 30 hours off-grid',
+    description:
+      'A low-energy chest freezer with thick insulation that keeps food frozen for up to 30 hours without power. Converts to a fridge with one switch. Lockable lid, wire basket included.',
+    type: 'Kitchen appliances',
+    collection: 'home-comfort',
+    categories: ['kitchen-appliances'],
+    tags: ['kitchen', 'refrigeration'],
+    options: [{ title: 'Capacity', values: ['200L', '300L'] }],
+    prices: fx([380000, 480000]),
+    stock: [
+      [7, 2],
+      [5, 1],
+    ],
+    weight: 42000,
+    origin: 'tr',
+  },
+  {
+    title: '55-inch 4K Smart TV',
+    handle: 'smart-tv-55',
+    subtitle: 'HDR, built-in streaming apps',
+    description:
+      'A 4K UHD panel with HDR10, Dolby Audio and the major streaming apps built in. Three HDMI ports, Wi-Fi and Bluetooth. Wall mount sold separately.',
+    type: 'TV & audio',
+    collection: null,
+    categories: ['tv-audio'],
+    tags: ['tv', 'smart'],
+    options: [{ title: 'Screen', values: ['55-inch', '65-inch'] }],
+    prices: fx([650000, 980000]),
+    stock: [
+      [5, 2],
+      [3, 1],
+    ],
+    weight: 17000,
+    origin: 'kr',
+  },
+
+  // ── Electronics: office and power ────────────────────────────────────
+  {
+    title: 'Mono Laser Printer',
+    handle: 'mono-laser-printer',
+    subtitle: '30 pages a minute, automatic duplex',
+    description:
+      'A compact black-and-white laser printer for the office: 30ppm, automatic two-sided printing and a 250-sheet tray. Starter toner included.',
+    type: 'Office electronics',
+    collection: 'office-setup',
+    categories: ['office-electronics'],
+    tags: ['office', 'printer'],
+    options: [{ title: 'Connectivity', values: ['USB', 'Wi-Fi'] }],
+    prices: fx([210000, 255000]),
+    stock: [
+      [8, 2],
+      [10, 2],
+    ],
+    weight: 7200,
+    origin: 'jp',
+  },
+  {
+    title: 'Full HD Monitor',
+    handle: 'full-hd-monitor',
+    subtitle: 'IPS panel, HDMI and DisplayPort',
+    description:
+      'An IPS monitor with slim bezels, a 75Hz refresh rate and a low blue-light mode for long working days. VESA mountable.',
+    type: 'Office electronics',
+    collection: 'office-setup',
+    categories: ['office-electronics'],
+    tags: ['office', 'monitor'],
+    options: [{ title: 'Screen', values: ['24-inch', '27-inch'] }],
+    prices: fx([165000, 220000]),
+    stock: [
+      [12, 3],
+      [8, 2],
+    ],
+    weight: 4800,
+    origin: 'cn',
+  },
+  {
+    title: 'Line-Interactive UPS',
+    handle: 'ups-1500va',
+    subtitle: 'Keeps a PC and router running through cuts',
+    description:
+      'Switches to battery in milliseconds when the power drops, with automatic voltage regulation for brownouts. Enough runtime to save your work and shut down cleanly, or ride out a short outage.',
+    type: 'Power & backup',
+    collection: 'office-setup',
+    categories: ['power-backup'],
+    tags: ['backup', 'office'],
+    options: [{ title: 'Capacity', values: ['1000VA', '1500VA'] }],
+    prices: fx([135000, 175000]),
+    stock: [
+      [14, 3],
+      [10, 2],
+    ],
+    weight: 11500,
+    origin: 'cn',
+  },
+  {
+    title: 'Automatic Voltage Stabiliser',
+    handle: 'voltage-stabiliser',
+    subtitle: 'Protects appliances from surges and low voltage',
+    description:
+      'Holds output steady across a 140–260V input range, with a delay timer that protects compressors when power returns. Ideal for fridges, freezers and air conditioners.',
+    type: 'Power & backup',
+    collection: 'stay-powered',
+    categories: ['power-backup'],
+    tags: ['backup', 'protection'],
+    options: [{ title: 'Capacity', values: ['2kVA', '5kVA'] }],
+    prices: fx([120000, 240000]),
+    stock: [
+      [18, 4],
+      [9, 2],
+    ],
+    weight: 9000,
+    origin: 'cn',
+  },
+  {
+    title: '6-Way Surge Protector',
+    handle: 'surge-protector-6way',
+    subtitle: 'Individual switches, 2 USB ports',
+    description:
+      'Six switched 13A sockets with surge protection and two USB charging ports. Wall-mountable, with a resettable overload breaker.',
+    type: 'Power & backup',
+    collection: 'stay-powered',
+    categories: ['power-backup'],
+    tags: ['protection', 'extension'],
+    options: [{ title: 'Cable length', values: ['1.5m', '3m'] }],
+    prices: fx([18000, 22000]),
+    stock: [
+      [60, 15],
+      [40, 10],
+    ],
+    weight: 700,
+    origin: 'cn',
+  },
+
+  // ── Gift card ────────────────────────────────────────────────────────
+  {
+    title: 'Parwani Gift Card',
+    handle: 'parwani-gift-card',
     subtitle: 'Delivered by email',
-    description: 'A Kola Market gift card, delivered by email with a personal note. Never expires.',
+    description: 'A Parwani gift card, delivered by email with a personal note. Spend it in either department, Casa Sanitro or Electrowe, in store or online. Never expires.',
     type: 'Gift card',
     collection: null,
     categories: [],
@@ -207,6 +469,9 @@ const PRODUCTS: ProductSeed[] = [
     giftcard: true,
   },
 ]
+
+/** Sample illustration shipped in public/images/products, one per product handle. */
+const productImage = (handle: string) => `/images/products/${handle}.svg`
 
 /** Cartesian product of option values, in order. */
 function matrix(options: { values: string[] }[]): number[][] {
@@ -252,11 +517,11 @@ async function seed(tx: Tx) {
   const channelRows = await tx
     .insert(t.salesChannel)
     .values([
-      { name: 'Web store', description: 'kola.market storefront' },
+      { name: 'Web store', description: 'Online storefront' },
       { name: 'Mobile app', description: 'iOS and Android apps' },
-      { name: 'POS · Osu', description: 'Oxford Street shop' },
-      { name: 'POS · Tema', description: 'Warehouse counter' },
-      { name: 'Wholesale', description: 'Trade accounts', isDisabled: true },
+      { name: 'POS · Osu', description: 'Oxford Street showroom' },
+      { name: 'POS · Tema', description: 'Trade counter' },
+      { name: 'Wholesale', description: 'Contractor and trade accounts', isDisabled: true },
     ])
     .returning()
   const [web, mobile, posOsu, posTema] = channelRows as [typeof t.salesChannel.$inferSelect, ...(typeof t.salesChannel.$inferSelect)[]]
@@ -272,7 +537,7 @@ async function seed(tx: Tx) {
     .insert(t.stockLocation)
     .values([
       { name: 'Tema warehouse', address: { address1: 'Community 2, Harbour Road', city: 'Tema', province: 'Greater Accra', countryCode: 'gh', phone: '+233302000111' } },
-      { name: 'Osu store', address: { address1: '14 Oxford Street', city: 'Accra', province: 'Greater Accra', countryCode: 'gh', phone: '+233302000222' } },
+      { name: 'Osu showroom', address: { address1: '14 Oxford Street', city: 'Accra', province: 'Greater Accra', countryCode: 'gh', phone: '+233302000222' } },
     ])
     .returning()) as [typeof t.stockLocation.$inferSelect, typeof t.stockLocation.$inferSelect]
 
@@ -301,7 +566,7 @@ async function seed(tx: Tx) {
   const shipping = {
     standard: await insertShippingOption(tx, { name: 'Standard delivery', serviceZoneId: zoneGh.id, shippingProfileId: defaultProfile.id, description: '2–4 working days' }, [['GHS', 3000]]),
     express: await insertShippingOption(tx, { name: 'Express · Accra & Tema', serviceZoneId: zoneGh.id, shippingProfileId: defaultProfile.id, description: 'Same or next day' }, [['GHS', 6000]]),
-    pickup: await insertShippingOption(tx, { name: 'Pick up at Osu store', serviceZoneId: zonePickup.id, shippingProfileId: defaultProfile.id, description: 'Ready in 2 hours' }, [['GHS', 0]]),
+    pickup: await insertShippingOption(tx, { name: 'Pick up at Osu showroom', serviceZoneId: zonePickup.id, shippingProfileId: defaultProfile.id, description: 'Ready in 2 hours' }, [['GHS', 0]]),
     intl: await insertShippingOption(tx, { name: 'International standard', serviceZoneId: zoneIntl.id, shippingProfileId: defaultProfile.id, description: '7–12 working days' }, [['USD', 2500], ['EUR', 2200], ['GBP', 2000]]),
     email: await insertShippingOption(tx, { name: 'Email delivery', serviceZoneId: zoneGh.id, shippingProfileId: giftProfile.id, description: 'Gift cards' }, [['GHS', 0]]),
   }
@@ -310,7 +575,7 @@ async function seed(tx: Tx) {
   // ── Store ────────────────────────────────────────────────────────────
   const [store] = await tx
     .insert(t.store)
-    .values({ name: 'Kola Market', defaultCurrencyCode: 'GHS', defaultRegionId: gh.id, defaultLocationId: tema.id, defaultSalesChannelId: web.id })
+    .values({ name: 'Parwani', defaultCurrencyCode: 'GHS', defaultRegionId: gh.id, defaultLocationId: tema.id, defaultSalesChannelId: web.id })
     .returning()
   await tx.insert(t.storeCurrency).values(CURRENCIES.map((c) => ({ storeId: store!.id, currencyCode: c, isDefault: c === 'GHS' })))
 
@@ -330,28 +595,37 @@ async function seed(tx: Tx) {
   const collectionRows = await tx
     .insert(t.productCollection)
     .values([
-      { title: 'Harmattan Edit', handle: 'harmattan-edit', description: 'Dry-season essentials, made in Ghana.' },
-      { title: 'Home & Table', handle: 'home-and-table', description: 'Ceramics, baskets and things for the table.' },
-      { title: 'Pantry', handle: 'pantry', description: 'Single-origin cocoa and other good things to eat.' },
+      { title: 'Trade Essentials', handle: 'trade-essentials', description: 'What plumbers and electricians reorder every week: pipe, cable, fittings and fixtures.' },
+      { title: 'Home Comfort', handle: 'home-comfort', description: 'Appliances that keep the house cool, the food cold and the kitchen working.' },
+      { title: 'Office Setup', handle: 'office-setup', description: 'Printers, monitors and backup power for a workspace that keeps going.' },
+      { title: 'Stay Powered', handle: 'stay-powered', description: 'Stabilisers, surge protection and backup for lights-out days.' },
     ])
     .returning()
   const collectionId = Object.fromEntries(collectionRows.map((r) => [r.handle, r.id]))
 
   const catIds: Record<string, string> = {}
-  const addCat = async (name: string, handle: string, parent: string | null, rank: number) => {
-    const [row] = await tx.insert(t.productCategory).values({ name, handle, parentId: parent ? catIds[parent] : null, rank }).returning()
+  const addCat = async (name: string, handle: string, parent: string | null, rank: number, description?: string) => {
+    const [row] = await tx.insert(t.productCategory).values({ name, handle, description, parentId: parent ? catIds[parent] : null, rank }).returning()
     catIds[handle] = row!.id
   }
-  await addCat('Apparel', 'apparel', null, 0)
-  await addCat('Shirts', 'shirts', 'apparel', 0)
-  await addCat('Scarves', 'scarves', 'apparel', 1)
-  await addCat('Home', 'home', null, 1)
-  await addCat('Kitchen', 'kitchen', 'home', 0)
-  await addCat('Baskets', 'baskets', 'home', 1)
-  await addCat('Accessories', 'accessories', null, 2)
-  await addCat('Bags', 'bags', 'accessories', 0)
-  await addCat('Beauty', 'beauty', null, 3)
-  await addCat('Pantry', 'pantry', null, 4)
+  // The two departments are the top level of the tree; products sit in the leaf categories.
+  await addCat('Casa Sanitro', 'casa-sanitro', null, 0, 'Plumbing and electrical supplies: pipe and fittings, taps, sanitaryware, pumps and water heaters, cable, switches, lighting and distribution boards.')
+  await addCat('Plumbing', 'plumbing', 'casa-sanitro', 0, 'Pipes, fittings, taps, sanitaryware, pumps and water heaters.')
+  await addCat('Pipes & fittings', 'pipes-fittings', 'plumbing', 0)
+  await addCat('Taps & mixers', 'taps-mixers', 'plumbing', 1)
+  await addCat('Bathroom & sanitaryware', 'sanitaryware', 'plumbing', 2)
+  await addCat('Pumps & water heaters', 'pumps-water-heaters', 'plumbing', 3)
+  await addCat('Electrical', 'electrical', 'casa-sanitro', 1, 'Cable, switches and sockets, lighting and distribution boards.')
+  await addCat('Cables & wiring', 'cables-wiring', 'electrical', 0)
+  await addCat('Switches & sockets', 'switches-sockets', 'electrical', 1)
+  await addCat('Lighting', 'lighting', 'electrical', 2)
+  await addCat('Distribution boards', 'distribution-boards', 'electrical', 3)
+  await addCat('Electrowe', 'electrowe', null, 1, 'Electronics and appliances: air conditioners, fans, freezers, kitchen appliances, office electronics, TVs and backup power.')
+  await addCat('Home appliances', 'home-appliances', 'electrowe', 0)
+  await addCat('Kitchen appliances', 'kitchen-appliances', 'electrowe', 1)
+  await addCat('Office electronics', 'office-electronics', 'electrowe', 2)
+  await addCat('TV & audio', 'tv-audio', 'electrowe', 3)
+  await addCat('Power & backup', 'power-backup', 'electrowe', 4)
 
   // ── Products ─────────────────────────────────────────────────────────
   interface SeededVariant {
@@ -379,16 +653,18 @@ async function seed(tx: Tx) {
         discountable: !p.giftcard,
         weight: p.weight,
         material: p.material,
-        originCountry: 'gh',
+        originCountry: p.origin ?? null,
         typeId: typeId[p.type],
         collectionId: p.collection ? collectionId[p.collection] : null,
         shippingProfileId: p.giftcard ? giftProfile.id : defaultProfile.id,
-        seoTitle: `${p.title} · Kola Market`,
+        thumbnail: productImage(p.handle),
+        seoTitle: `${p.title} · Parwani`,
         seoDescription: p.subtitle,
         createdAt: daysAgo(60 - pi * 3),
       })
       .returning()
     const productId = prod!.id
+    await tx.insert(t.productImage).values({ productId, url: productImage(p.handle), alt: p.title, rank: 0 })
 
     if (p.categories.length) await tx.insert(t.productCategoryProduct).values(p.categories.map((c) => ({ categoryId: catIds[c]!, productId })))
     await tx.insert(t.productTagLink).values(p.tags.map((tag) => ({ productId, tagId: tagId[tag]! })))
@@ -467,11 +743,11 @@ async function seed(tx: Tx) {
   // ── Promotions, price lists, reasons ─────────────────────────────────
   const [campaign] = await tx
     .insert(t.campaign)
-    .values({ name: 'Harmattan 2026', identifier: 'harmattan-2026', description: 'Dry-season campaign', startsAt: daysAgo(30), endsAt: daysAgo(-60), budgetType: 'usage', budgetLimit: 500, budgetUsed: 1 })
+    .values({ name: 'Year-end 2026', identifier: 'year-end-2026', description: 'Year-end trade and home campaign', startsAt: daysAgo(30), endsAt: daysAgo(-60), budgetType: 'usage', budgetLimit: 500, budgetUsed: 1 })
     .returning()
-  const [harmattan] = await tx
+  const [yearEnd] = await tx
     .insert(t.promotion)
-    .values({ code: 'HARMATTAN10', type: 'standard', status: 'active', campaignId: campaign!.id, applicationType: 'percentage', value: 1000, targetType: 'order', allocation: 'across', usageCount: 1 })
+    .values({ code: 'PARWANI10', type: 'standard', status: 'active', campaignId: campaign!.id, applicationType: 'percentage', value: 1000, targetType: 'order', allocation: 'across', usageCount: 1 })
     .returning()
   const [freeShip] = await tx
     .insert(t.promotion)
@@ -487,12 +763,24 @@ async function seed(tx: Tx) {
 
   const [saleList] = await tx
     .insert(t.priceList)
-    .values({ title: 'Harmattan sale', description: '15% off linen and silk', type: 'sale', status: 'active', startsAt: daysAgo(7), endsAt: daysAgo(-21) })
+    .values({ title: 'Year-end deals', description: 'Up to 25% off shower heaters, backup power and appliances', type: 'sale', status: 'active', startsAt: daysAgo(7), endsAt: daysAgo(-21) })
     .returning()
-  const saleVariants = [...variantsByHandle['batik-silk-scarf']!]
-  for (const v of saleVariants) {
-    const [pset] = await tx.select({ id: t.priceSet.id }).from(t.priceSet).where(eqVariant(v.id))
-    await tx.insert(t.price).values({ priceSetId: pset!.id, priceListId: saleList!.id, amount: Math.round((v.prices.GHS * 85) / 100), currencyCode: 'GHS' })
+  // Percent off per product. Products whose prices the tests assert on are left out on purpose.
+  const deals: Record<string, number> = {
+    'instant-shower-heater': 15,
+    'surge-protector-6way': 25,
+    'voltage-stabiliser': 20,
+    'mono-laser-printer': 15,
+    'chest-freezer': 12,
+    'ups-1500va': 10,
+    'inverter-split-ac': 10,
+    'booster-water-pump': 10,
+  }
+  for (const [handle, off] of Object.entries(deals)) {
+    for (const v of variantsByHandle[handle]!) {
+      const [pset] = await tx.select({ id: t.priceSet.id }).from(t.priceSet).where(eqVariant(v.id))
+      await tx.insert(t.price).values({ priceSetId: pset!.id, priceListId: saleList!.id, amount: Math.round((v.prices.GHS * (100 - off)) / 100), currencyCode: 'GHS' })
+    }
   }
   const [wholesaleList] = await tx
     .insert(t.priceList)
@@ -513,9 +801,9 @@ async function seed(tx: Tx) {
   // ── Admin user ───────────────────────────────────────────────────────
   const [owner] = await tx
     .insert(t.user)
-    .values({ email: adminEmail!.toLowerCase(), firstName: 'Kola', lastName: 'Owner', role: 'owner', passwordHash: await hashPasswordStandalone(adminPassword!) })
+    .values({ email: adminEmail!.toLowerCase(), firstName: 'Parwani', lastName: 'Owner', role: 'owner', passwordHash: await hashPasswordStandalone(adminPassword!) })
     .returning()
-  const ownerName = 'Kola Owner'
+  const ownerName = 'Parwani Owner'
 
   // ── Orders in every status ───────────────────────────────────────────
   type Scenario = {
@@ -528,24 +816,24 @@ async function seed(tx: Tx) {
     payment: t.PaymentStatus
     fulfillment: t.FulfillmentStatus
     status?: t.OrderStatus
-    promo?: 'HARMATTAN10'
+    promo?: 'PARWANI10'
     day: number
   }
   const scenarios: Scenario[] = [
-    { customer: 'ama', region: 'gh', channel: web, items: [['kente-weave-tote', 0, 1], ['shea-body-butter-250ml', 1, 2]], ship: 'standard', provider: 'paystack', payment: 'captured', fulfillment: 'not_fulfilled', promo: 'HARMATTAN10', day: 0 },
-    { customer: 'kwame', region: 'gh', channel: mobile!, items: [['single-origin-cocoa-nibs', 1, 2]], ship: 'standard', provider: 'manual', payment: 'awaiting', fulfillment: 'not_fulfilled', day: 1 },
-    { customer: 'efua', region: 'gh', channel: web, items: [['adinkra-linen-shirt', 2, 1]], ship: 'express', provider: 'paystack-momo', payment: 'authorized', fulfillment: 'not_fulfilled', day: 1 },
-    { customer: 'abena', region: 'gh', channel: posOsu!, items: [['woven-market-basket', 1, 1], ['ceramic-pour-over-set', 0, 1]], ship: 'pickup', provider: 'manual', payment: 'captured', fulfillment: 'delivered', status: 'completed', day: 2 },
-    { customer: 'yaw', region: 'gh', channel: web, items: [['batik-silk-scarf', 0, 1], ['shea-body-butter-250ml', 0, 1]], ship: 'standard', provider: 'paystack', payment: 'captured', fulfillment: 'shipped', day: 3 },
-    { customer: 'chidi', region: 'wa', channel: web, items: [['kente-weave-tote', 1, 2]], ship: 'intl', provider: 'stripe', payment: 'captured', fulfillment: 'partially_fulfilled', day: 4 },
-    { customer: 'claire', region: 'eu', channel: web, items: [['ceramic-pour-over-set', 1, 1]], ship: 'intl', provider: 'stripe', payment: 'refunded', fulfillment: 'canceled', status: 'canceled', day: 6 },
-    { customer: 'oliver', region: 'uk', channel: web, items: [['adinkra-linen-shirt', 5, 1], ['single-origin-cocoa-nibs', 0, 1]], ship: 'intl', provider: 'stripe', payment: 'partially_refunded', fulfillment: 'delivered', status: 'completed', day: 9 },
-    { customer: 'ama', region: 'gh', channel: web, items: [['holiday-gift-card', 1, 1]], ship: 'email', provider: 'paystack', payment: 'captured', fulfillment: 'delivered', status: 'completed', day: 12 },
-    { customer: 'kwame', region: 'gh', channel: posTema!, items: [['woven-market-basket', 0, 2]], ship: 'pickup', provider: 'manual', payment: 'captured', fulfillment: 'delivered', status: 'completed', day: 15 },
-    { customer: 'efua', region: 'gh', channel: mobile!, items: [['shea-body-butter-250ml', 2, 1]], ship: 'standard', provider: 'paystack', payment: 'requires_action', fulfillment: 'not_fulfilled', status: 'requires_action', day: 18 },
-    { customer: 'abena', region: 'gh', channel: web, items: [['adinkra-linen-shirt', 1, 3]], ship: 'standard', provider: 'paystack', payment: 'not_paid', fulfillment: 'not_fulfilled', day: 21 },
-    { customer: 'oliver', region: 'uk', channel: web, items: [['kente-weave-tote', 0, 1]], ship: 'intl', provider: 'stripe', payment: 'captured', fulfillment: 'partially_shipped', day: 24 },
-    { customer: 'ama', region: 'gh', channel: web, items: [['ceramic-pour-over-set', 0, 1]], ship: 'express', provider: 'paystack', payment: 'captured', fulfillment: 'delivered', status: 'completed', day: 40 },
+    { customer: 'ama', region: 'gh', channel: web, items: [['basin-mixer-tap', 0, 1], ['led-panel-light-18w', 1, 2]], ship: 'standard', provider: 'paystack', payment: 'captured', fulfillment: 'not_fulfilled', promo: 'PARWANI10', day: 0 },
+    { customer: 'kwame', region: 'gh', channel: mobile!, items: [['ppr-pipe-4m', 1, 2]], ship: 'standard', provider: 'manual', payment: 'awaiting', fulfillment: 'not_fulfilled', day: 1 },
+    { customer: 'efua', region: 'gh', channel: web, items: [['smart-touch-switch', 2, 1]], ship: 'express', provider: 'paystack-momo', payment: 'authorized', fulfillment: 'not_fulfilled', day: 1 },
+    { customer: 'abena', region: 'gh', channel: posOsu!, items: [['standing-fan', 1, 1], ['microwave-oven-25l', 0, 1]], ship: 'pickup', provider: 'manual', payment: 'captured', fulfillment: 'delivered', status: 'completed', day: 2 },
+    { customer: 'yaw', region: 'gh', channel: web, items: [['instant-shower-heater', 0, 1], ['led-panel-light-18w', 0, 1]], ship: 'standard', provider: 'paystack', payment: 'captured', fulfillment: 'shipped', day: 3 },
+    { customer: 'chidi', region: 'wa', channel: web, items: [['basin-mixer-tap', 1, 2]], ship: 'intl', provider: 'stripe', payment: 'captured', fulfillment: 'partially_fulfilled', day: 4 },
+    { customer: 'claire', region: 'eu', channel: web, items: [['microwave-oven-25l', 1, 1]], ship: 'intl', provider: 'stripe', payment: 'refunded', fulfillment: 'canceled', status: 'canceled', day: 6 },
+    { customer: 'oliver', region: 'uk', channel: web, items: [['smart-touch-switch', 5, 1], ['ppr-pipe-4m', 0, 1]], ship: 'intl', provider: 'stripe', payment: 'partially_refunded', fulfillment: 'delivered', status: 'completed', day: 9 },
+    { customer: 'ama', region: 'gh', channel: web, items: [['parwani-gift-card', 1, 1]], ship: 'email', provider: 'paystack', payment: 'captured', fulfillment: 'delivered', status: 'completed', day: 12 },
+    { customer: 'kwame', region: 'gh', channel: posTema!, items: [['twin-earth-cable-100m', 1, 3]], ship: 'pickup', provider: 'manual', payment: 'captured', fulfillment: 'delivered', status: 'completed', day: 15 },
+    { customer: 'efua', region: 'gh', channel: mobile!, items: [['led-panel-light-18w', 2, 1]], ship: 'standard', provider: 'paystack', payment: 'requires_action', fulfillment: 'not_fulfilled', status: 'requires_action', day: 18 },
+    { customer: 'abena', region: 'gh', channel: web, items: [['smart-touch-switch', 1, 3]], ship: 'standard', provider: 'paystack', payment: 'not_paid', fulfillment: 'not_fulfilled', day: 21 },
+    { customer: 'oliver', region: 'uk', channel: web, items: [['basin-mixer-tap', 0, 1]], ship: 'intl', provider: 'stripe', payment: 'captured', fulfillment: 'partially_shipped', day: 24 },
+    { customer: 'ama', region: 'gh', channel: web, items: [['chest-freezer', 0, 1]], ship: 'express', provider: 'paystack', payment: 'captured', fulfillment: 'delivered', status: 'completed', day: 40 },
   ]
 
   for (const s of scenarios) {
@@ -559,7 +847,7 @@ async function seed(tx: Tx) {
     const shipOpt = shipping[s.ship]
     const shipAmount = shipOpt.prices[cur] ?? 0
     const itemsGross = lines.reduce((a, l) => a + l.unitPrice * l.qty, 0)
-    const orderDiscount = s.promo ? applyBps(itemsGross, harmattan!.value) : 0
+    const orderDiscount = s.promo ? applyBps(itemsGross, yearEnd!.value) : 0
     // Allocate the order-level discount across lines in proportion to their value.
     const discounts = allocate(orderDiscount, lines.map((l) => l.unitPrice * l.qty))
     const totals = computeTotals({
@@ -651,6 +939,7 @@ async function seed(tx: Tx) {
             total: lt.total,
             taxRateBps: region.rate,
             isTaxInclusive: region.taxInclusive,
+            thumbnail: productImage(l.v.productHandle),
             requiresShipping: !l.v.productHandle.includes('gift'),
             isGiftcard: l.v.productHandle.includes('gift'),
             createdAt,
@@ -736,7 +1025,7 @@ async function seed(tx: Tx) {
       )
       events.push({ orderId, type: 'fulfillment.created', message: `Fulfillment created from ${location.name}`, tone: 'info', actorType: 'user', actorId: owner!.id, actorName: ownerName, createdAt: fulAt })
       if (shipped) {
-        await tx.insert(t.fulfillmentTracking).values({ fulfillmentId: ful!.id, trackingNumber: `GH${randomBytes(4).toString('hex').toUpperCase()}`, carrier: s.region === 'gh' ? 'Kola Dispatch' : 'DHL Express' })
+        await tx.insert(t.fulfillmentTracking).values({ fulfillmentId: ful!.id, trackingNumber: `GH${randomBytes(4).toString('hex').toUpperCase()}`, carrier: s.region === 'gh' ? 'Parwani Dispatch' : 'DHL Express' })
         events.push({ orderId, type: 'fulfillment.shipped', message: 'Marked as shipped', tone: 'info', actorType: 'user', actorId: owner!.id, actorName: ownerName, createdAt: ful!.shippedAt! })
       }
       if (s.fulfillment === 'delivered') events.push({ orderId, type: 'fulfillment.delivered', message: 'Delivered', tone: 'ok', createdAt: ful!.deliveredAt! })
@@ -767,7 +1056,7 @@ async function seed(tx: Tx) {
       events.push({ orderId, type: 'payment.refunded', message: `Refunded ${(refunded / 100).toFixed(2)} ${cur}`, tone: 'neutral', actorType: 'user', actorId: owner!.id, actorName: ownerName, createdAt: daysAgo(s.day - 4) })
     }
     if (s.status === 'canceled') events.push({ orderId, type: 'order.canceled', message: 'Order canceled at customer request', tone: 'neutral', actorType: 'user', actorId: owner!.id, actorName: ownerName, createdAt: daysAgo(s.day - 1) })
-    if (s.customer === 'ama' && s.day === 0) events.push({ orderId, type: 'note', message: 'Customer asked for gift wrapping on the tote.', tone: 'neutral', actorType: 'user', actorId: owner!.id, actorName: ownerName, createdAt })
+    if (s.customer === 'ama' && s.day === 0) events.push({ orderId, type: 'note', message: 'Customer asked for delivery before the plumber arrives on Friday.', tone: 'neutral', actorType: 'user', actorId: owner!.id, actorName: ownerName, createdAt })
 
     if (trx.length) await tx.insert(t.orderTransaction).values(trx)
     await tx.insert(t.orderEvent).values(events)
@@ -779,8 +1068,8 @@ async function seed(tx: Tx) {
     .insert(t.cart)
     .values({ regionId: gh.id, salesChannelId: web.id, currencyCode: 'GHS', email: 'guest@example.com', expiresAt: daysAgo(1), createdAt: daysAgo(8) })
     .returning()
-  const tote = variantsByHandle['kente-weave-tote']![0]!
-  await tx.insert(t.cartLineItem).values({ cartId: abandoned!.id, variantId: tote.id, productId: tote.productId, title: tote.productTitle, variantTitle: tote.title, sku: tote.sku, productHandle: tote.productHandle, quantity: 1, unitPrice: tote.prices.GHS, isTaxInclusive: true })
+  const mixer = variantsByHandle['basin-mixer-tap']![0]!
+  await tx.insert(t.cartLineItem).values({ cartId: abandoned!.id, variantId: mixer.id, productId: mixer.productId, title: mixer.productTitle, variantTitle: mixer.title, sku: mixer.sku, thumbnail: productImage(mixer.productHandle), productHandle: mixer.productHandle, quantity: 1, unitPrice: mixer.prices.GHS, isTaxInclusive: true })
 
   return { pkToken, ownerEmail: owner!.email }
 }
@@ -809,7 +1098,7 @@ async function insertShippingOption(
 try {
   // withTx: on Neon the HTTP driver has no transactions, so this opens a WebSocket pool instead.
   const result = await withTx(url, seed)
-  console.log('Seeded Kola Market')
+  console.log('Seeded Parwani')
   console.log(`  Admin:            ${result.ownerEmail}`)
   console.log(`  Publishable key:  ${result.pkToken}`)
   if (!process.env.NUXT_PUBLIC_PUBLISHABLE_KEY) console.log('  → set NUXT_PUBLIC_PUBLISHABLE_KEY to this value in .env')

@@ -47,7 +47,7 @@ const displayName = computed(() => {
       <NuxtLink to="/admin/orders" class="store-switcher">
         <span class="store-switcher__mark" aria-hidden="true">K</span>
         <span class="store-switcher__text">
-          <span class="store-switcher__name">Kola Market</span>
+          <span class="store-switcher__name">Parwani</span>
           <span class="meta">Production store</span>
         </span>
       </NuxtLink>

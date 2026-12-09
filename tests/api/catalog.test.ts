@@ -29,11 +29,11 @@ describe.skipIf(!hasServer)('catalog API', () => {
     const all = await c.get<{ data: { title: string; inventory: { status: string } }[]; count: number }>('/api/admin/products?limit=50')
     expect(all.status).toBe(200)
     expect(all.body.count).toBeGreaterThanOrEqual(8)
-    const giftSearch = await c.get<{ data: { title: string; inventory: { status: string } }[] }>('/api/admin/products?q=Holiday%20Gift')
-    expect(giftSearch.body.data.find((p) => p.title === 'Holiday Gift Card')?.inventory.status).toBe('not_tracked')
+    const giftSearch = await c.get<{ data: { title: string; inventory: { status: string } }[] }>('/api/admin/products?q=Parwani%20Gift')
+    expect(giftSearch.body.data.find((p) => p.title === 'Parwani Gift Card')?.inventory.status).toBe('not_tracked')
 
-    const bySku = await c.get<{ data: { title: string }[] }>('/api/admin/products?q=ALS-')
-    expect(bySku.body.data.map((p) => p.title)).toContain('Adinkra Linen Shirt')
+    const bySku = await c.get<{ data: { title: string }[] }>('/api/admin/products?q=STS-')
+    expect(bySku.body.data.map((p) => p.title)).toContain('Smart Wi-Fi Touch Switch')
     const published = await c.get<{ data: { status: string }[] }>('/api/admin/products?status=draft')
     expect(published.body.data.every((p) => p.status === 'draft')).toBe(true)
   })
@@ -111,9 +111,9 @@ describe.skipIf(!hasServer)('catalog API', () => {
 
   it('rejects duplicate handles, duplicate SKUs and mismatched variant options', async () => {
     const c = await adminClient()
-    const dupHandle = await c.post('/api/admin/products', { title: 'Anything', handle: 'kente-weave-tote' })
+    const dupHandle = await c.post('/api/admin/products', { title: 'Anything', handle: 'basin-mixer-tap' })
     expect(dupHandle.status).toBe(409)
-    const dupSku = await c.post('/api/admin/products', { title: `Dup ${suffix()}`, variants: [{ sku: 'KWT-GOLD', options: {}, prices: [] }] })
+    const dupSku = await c.post('/api/admin/products', { title: `Dup ${suffix()}`, variants: [{ sku: 'BMT-CHRO', options: {}, prices: [] }] })
     expect(dupSku.status).toBe(409)
     const badOpts = await c.post<{ code: string }>('/api/admin/products', {
       title: 'Bad',

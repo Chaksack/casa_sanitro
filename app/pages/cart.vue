@@ -1,5 +1,5 @@
 <script setup lang="ts">
-useSeoMeta({ title: 'Cart · Kola Market', robots: 'noindex' })
+useSeoMeta({ title: 'Cart · Parwani', robots: 'noindex' })
 const cartStore = useCartStore()
 const code = ref('')
 const codeError = ref('')
@@ -39,7 +39,7 @@ async function applyCode() {
       <aside class="summary" aria-label="Order summary">
         <h2 class="lead">Summary</h2>
         <form class="promo" @submit.prevent="applyCode">
-          <UiInput v-model="code" label="Promo code" placeholder="HARMATTAN10" mono :error="codeError || undefined" />
+          <UiInput v-model="code" label="Promo code" placeholder="PARWANI10" mono :error="codeError || undefined" />
           <UiButton type="submit" :loading="cartStore.busy">Apply</UiButton>
         </form>
         <ul v-if="cartStore.cart?.promotions.length" class="codes">

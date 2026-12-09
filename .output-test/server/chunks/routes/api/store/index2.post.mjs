@@ -1,0 +1,57 @@
+import { a as defineValidatedHandler } from '../../../_/api.mjs';
+import { a as requirePublishableKey, f as fullName, s as setSessionActor } from '../../../_/auth.mjs';
+import { r as rateLimit } from '../../../_/rate-limit.mjs';
+import { u as useDb, x as customer, c as conflict, S as emitEvent } from '../../../nitro/nitro.mjs';
+import { h as hashPassword } from '../../../_/password2.mjs';
+import { and, eq, isNull } from 'drizzle-orm';
+import { d as customerRegisterSchema } from '../../../_/auth2.mjs';
+import 'zod';
+import '../../../_/crypto.mjs';
+import 'node:crypto';
+import '../../../_/roles.mjs';
+import 'unhead/server';
+import 'vue';
+import 'unhead/legacy';
+import 'unhead/plugins';
+import 'node:http';
+import 'node:https';
+import 'node:events';
+import 'node:buffer';
+import 'node:fs';
+import 'node:path';
+import 'nostics';
+import 'uint8array-extras';
+import '@neondatabase/serverless';
+import 'drizzle-orm/neon-http';
+import 'drizzle-orm/neon-serverless';
+import 'drizzle-orm/node-postgres';
+import 'pg';
+import 'ws';
+import 'drizzle-orm/pg-core';
+import 'ulid';
+import 'resend';
+import 'node:url';
+import 'ipx';
+import '@adonisjs/hash';
+import '@adonisjs/hash/drivers/scrypt';
+import '../../../_/common.mjs';
+
+const index_post = defineValidatedHandler({ body: customerRegisterSchema }, async (event, { body }) => {
+  var _a, _b;
+  await requirePublishableKey(event);
+  await rateLimit(event, "customer-register", 10, 600);
+  const db = useDb();
+  const [taken] = await db.select({ id: customer.id }).from(customer).where(and(eq(customer.email, body.email), eq(customer.hasAccount, true), isNull(customer.deletedAt)));
+  if (taken) throw conflict("An account with this email already exists");
+  const passwordHash = await hashPassword(body.password);
+  const [guest] = await db.select({ id: customer.id }).from(customer).where(and(eq(customer.email, body.email), eq(customer.hasAccount, false), isNull(customer.deletedAt))).limit(1);
+  const values = { firstName: body.firstName, lastName: (_a = body.lastName) != null ? _a : null, phone: (_b = body.phone) != null ? _b : null, hasAccount: true, passwordHash };
+  const [row] = guest ? await db.update(customer).set(values).where(eq(customer.id, guest.id)).returning() : await db.insert(customer).values({ email: body.email, ...values }).returning();
+  const session = { id: row.id, email: row.email, name: fullName(row.firstName, row.lastName) };
+  await setSessionActor(event, "customer", session);
+  await emitEvent("customer.created", { id: row.id, email: row.email });
+  return { customer: session };
+});
+
+export { index_post as default };
+//# sourceMappingURL=index2.post.mjs.map

@@ -5,9 +5,9 @@ import { computeTotals } from '../../server/services/totals'
 import { db, hasDb } from './helpers'
 
 describe.skipIf(!hasDb)('seeded database', () => {
-  it('has the Kola Market store with four regions', async () => {
+  it('has the Parwani store with four regions', async () => {
     const [store] = await db().select().from(t.store)
-    expect(store?.name).toBe('Kola Market')
+    expect(store?.name).toBe('Parwani')
     const regions = await db().select({ name: t.region.name, currency: t.region.currencyCode }).from(t.region).where(isNull(t.region.deletedAt))
     expect(regions.map((r) => r.name)).toEqual(expect.arrayContaining(['Ghana', 'West Africa', 'Europe', 'United Kingdom']))
   })
@@ -25,8 +25,8 @@ describe.skipIf(!hasDb)('seeded database', () => {
     }
   })
 
-  it('has the HARMATTAN10 promotion at 10%', async () => {
-    const [promo] = await db().select().from(t.promotion).where(eq(t.promotion.code, 'HARMATTAN10'))
+  it('has the PARWANI10 promotion at 10%', async () => {
+    const [promo] = await db().select().from(t.promotion).where(eq(t.promotion.code, 'PARWANI10'))
     expect(promo).toMatchObject({ applicationType: 'percentage', value: 1000, status: 'active' })
   })
 })

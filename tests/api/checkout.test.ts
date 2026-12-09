@@ -44,7 +44,7 @@ async function variantOf(c: Client, handle: string, index = 0) {
 describe.skipIf(!hasServer)('checkout', () => {
   it('lists shipping options for the address and adds the method to totals', async () => {
     const c = await store()
-    const variantId = await variantOf(c, 'shea-body-butter-250ml')
+    const variantId = await variantOf(c, 'led-panel-light-18w')
     const { cartId } = await readyCart(c, variantId)
     const cart = (await c.get<{ cart: Cart }>(`/api/store/carts/${cartId}`)).body.cart
     expect(cart.shippingMethods).toEqual([expect.objectContaining({ name: 'Standard delivery', amount: 3000 })])
@@ -56,10 +56,10 @@ describe.skipIf(!hasServer)('checkout', () => {
 
   it('guest checkout with cash on delivery: idempotent, reserves stock, counts promo usage', async () => {
     const c = await store()
-    const variantId = await variantOf(c, 'single-origin-cocoa-nibs', 1)
+    const variantId = await variantOf(c, 'ppr-pipe-4m', 1)
     const { cartId, email } = await readyCart(c, variantId, 2)
-    await c.post(`/api/store/carts/${cartId}/promotions`, { code: 'HARMATTAN10' })
-    const [promoBefore] = await db().select({ n: t.promotion.usageCount }).from(t.promotion).where(eq(t.promotion.code, 'HARMATTAN10'))
+    await c.post(`/api/store/carts/${cartId}/promotions`, { code: 'PARWANI10' })
+    const [promoBefore] = await db().select({ n: t.promotion.usageCount }).from(t.promotion).where(eq(t.promotion.code, 'PARWANI10'))
     const reservedBefore = await reservedFor(variantId)
 
     const incomplete = await c.post(`/api/store/carts/${cartId}/complete`)
@@ -83,7 +83,7 @@ describe.skipIf(!hasServer)('checkout', () => {
     expect(again.body.order.id).toBe(order.id)
 
     expect(await reservedFor(variantId)).toBe(reservedBefore + 2)
-    const [promoAfter] = await db().select({ n: t.promotion.usageCount }).from(t.promotion).where(eq(t.promotion.code, 'HARMATTAN10'))
+    const [promoAfter] = await db().select({ n: t.promotion.usageCount }).from(t.promotion).where(eq(t.promotion.code, 'PARWANI10'))
     expect(promoAfter!.n).toBe(promoBefore!.n + 1)
 
     // The cart is closed
@@ -100,7 +100,7 @@ describe.skipIf(!hasServer)('checkout', () => {
 
   it('rejects a payment session that no longer matches the cart total', async () => {
     const c = await store()
-    const variantId = await variantOf(c, 'shea-body-butter-250ml', 1)
+    const variantId = await variantOf(c, 'led-panel-light-18w', 1)
     const { cartId } = await readyCart(c, variantId)
     await c.post(`/api/store/carts/${cartId}/payment-sessions`, { providerId: 'manual' })
     const cart = (await c.get<{ cart: Cart }>(`/api/store/carts/${cartId}`)).body.cart
@@ -138,7 +138,7 @@ describe.skipIf(!hasServer)('checkout', () => {
 
   it('rejects providers not enabled in the region and webhooks with bad signatures', async () => {
     const c = await store()
-    const variantId = await variantOf(c, 'shea-body-butter-250ml')
+    const variantId = await variantOf(c, 'led-panel-light-18w')
     const { cartId } = await readyCart(c, variantId)
     expect((await c.post(`/api/store/carts/${cartId}/payment-sessions`, { providerId: 'stripe' })).status).toBe(400)
     const hook = await new Client().post('/api/webhooks/paystack', { event: 'charge.success', data: { id: 1, reference: 'x' } }, { 'x-paystack-signature': 'bad' })

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { customerRegisterSchema } from '#shared/schemas/auth'
 
-useSeoMeta({ title: 'Create an account · Kola Market', robots: 'noindex' })
+useSeoMeta({ title: 'Create an account · Parwani', robots: 'noindex' })
 const route = useRoute()
 const { register } = useCustomer()
 const form = reactive({ firstName: '', lastName: '', email: '', password: '' })

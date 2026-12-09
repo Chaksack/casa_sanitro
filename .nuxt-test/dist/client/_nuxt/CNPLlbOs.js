@@ -1,0 +1,1 @@
+import{t as e}from"./DBCg5Bku.js";function t(t,n={}){return e(t,n)}export{t};

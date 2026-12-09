@@ -44,7 +44,7 @@ async function submit() {
 <template>
   <div class="stack" style="--stack-gap: 20px">
     <div class="stack" style="--stack-gap: 4px">
-      <h1 class="page-title">Join Kola Market</h1>
+      <h1 class="page-title">Join Parwani</h1>
       <p v-if="data" class="muted">
         You've been invited as <strong>{{ data.invite.role }}</strong> with <span class="mono">{{ data.invite.email }}</span>.
       </p>

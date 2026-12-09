@@ -68,8 +68,8 @@ async function run(dryRun: boolean) {
 function downloadTemplate() {
   const csv = stringifyCsv([
     ['handle', 'title', 'subtitle', 'description', 'status', 'collection', 'type', 'tags', 'option1_name', 'option1_value', 'option2_name', 'option2_value', 'sku', 'manage_inventory', 'price_ghs', 'price_usd', 'stock'],
-    ['kente-scarf', 'Kente Scarf', 'Handwoven', 'A narrow strip scarf.', 'draft', 'harmattan-edit', 'Accessories', 'kente, handmade', 'Colour', 'Gold', '', '', 'KS-GOLD', 'true', '180.00', '16.00', '12'],
-    ['kente-scarf', '', '', '', '', '', '', '', 'Colour', 'Green', '', '', 'KS-GREEN', 'true', '180.00', '16.00', '8'],
+    ['pvc-elbow-20mm', 'PVC Elbow 20mm', 'Solvent weld, 90°', 'A 90° elbow for 20mm PVC pipe.', 'draft', 'trade-essentials', 'Plumbing', 'pvc, fittings', 'Colour', 'Grey', '', '', 'PE20-GREY', 'true', '4.50', '0.40', '200'],
+    ['pvc-elbow-20mm', '', '', '', '', '', '', '', 'Colour', 'White', '', '', 'PE20-WHIT', 'true', '4.50', '0.40', '150'],
   ])
   const a = document.createElement('a')
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }))

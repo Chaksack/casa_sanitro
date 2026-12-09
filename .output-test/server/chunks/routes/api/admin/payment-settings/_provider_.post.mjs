@@ -1,0 +1,50 @@
+import { a as defineValidatedHandler } from '../../../../_/api.mjs';
+import { r as requireAdmin } from '../../../../_/auth.mjs';
+import { p as paymentCredentialKey, s as saveCredentials, b as paymentCredentialContext, C as CREDENTIAL_PROVIDER_IDS } from '../../../../_/payments.mjs';
+import { a as audit } from '../../../../_/audit.mjs';
+import { z } from 'zod';
+import { a as apiError } from '../../../../nitro/nitro.mjs';
+import '../../../../_/crypto.mjs';
+import 'node:crypto';
+import 'drizzle-orm';
+import '../../../../_/roles.mjs';
+import 'stripe';
+import 'unhead/server';
+import 'vue';
+import 'unhead/legacy';
+import 'unhead/plugins';
+import 'node:http';
+import 'node:https';
+import 'node:events';
+import 'node:buffer';
+import 'node:fs';
+import 'node:path';
+import 'nostics';
+import 'uint8array-extras';
+import '@neondatabase/serverless';
+import 'drizzle-orm/neon-http';
+import 'drizzle-orm/neon-serverless';
+import 'drizzle-orm/node-postgres';
+import 'pg';
+import 'ws';
+import 'drizzle-orm/pg-core';
+import 'ulid';
+import 'resend';
+import 'node:url';
+import 'ipx';
+
+const params = z.object({ provider: z.enum(CREDENTIAL_PROVIDER_IDS) });
+const body = z.record(z.string().max(40), z.string().max(500).nullable());
+const _provider__post = defineValidatedHandler({ params, body }, async (event, { params: params2, body: body2 }) => {
+  const actor = await requireAdmin(event, "owner");
+  if (actor.type !== "user") throw apiError(403, "forbidden", "Payment keys can only be changed by a signed-in owner");
+  const key = paymentCredentialKey();
+  if (!key) throw apiError(503, "encryption_not_configured", "Set NUXT_APP_SECRET before saving payment keys");
+  const provider = params2.provider;
+  const result = await saveCredentials({ ...paymentCredentialContext(), key }, provider, body2, actor.id);
+  await audit(event, actor, "payment_credentials.updated", "payment_provider", provider, result);
+  return { ok: true, ...result };
+});
+
+export { _provider__post as default };
+//# sourceMappingURL=_provider_.post.mjs.map

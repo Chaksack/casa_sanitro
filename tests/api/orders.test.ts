@@ -37,7 +37,7 @@ async function locations() {
 describe.skipIf(!hasServer)('admin orders', () => {
   it('lists with tab counts, searches by number, and serves KPI stats', async () => {
     const c = await adminClient()
-    const placed = await placeOrder([{ handle: 'shea-body-butter-250ml', quantity: 1 }])
+    const placed = await placeOrder([{ handle: 'led-panel-light-18w', quantity: 1 }])
     const list = await c.get<{ data: { id: string }[]; tabs: Record<string, number> }>('/api/admin/orders?tab=unfulfilled')
     expect(list.body.tabs.unfulfilled).toBeGreaterThan(0)
     expect(list.body.tabs.all).toBeGreaterThanOrEqual(list.body.tabs.unfulfilled)
@@ -51,7 +51,7 @@ describe.skipIf(!hasServer)('admin orders', () => {
   it('capture → partial fulfill → ship → deliver → return with refund', async () => {
     const c = await adminClient()
     const [tema] = await locations()
-    const placed = await placeOrder([{ handle: 'woven-market-basket', quantity: 2 }])
+    const placed = await placeOrder([{ handle: 'standing-fan', quantity: 2 }])
     let order = (await c.get<R>(`/api/admin/orders/${placed.id}`)).body.order
     const item = order.items[0]!
     const before = await levelsFor(item.variantId)
@@ -71,7 +71,7 @@ describe.skipIf(!hasServer)('admin orders', () => {
     const f2 = await c.post<R>(`/api/admin/orders/${placed.id}/fulfillments`, { locationId: tema!.id, items: [{ itemId: item.id, quantity: 1 }] })
     expect(f2.body.order.fulfillmentStatus).toBe('fulfilled')
     for (const f of f2.body.order.fulfillments) {
-      const shipped = await c.post<R>(`/api/admin/orders/${placed.id}/fulfillments/${f.id}/ship`, { tracking: [{ number: `GH${f.id.slice(-6)}`, carrier: 'Kola Dispatch' }] })
+      const shipped = await c.post<R>(`/api/admin/orders/${placed.id}/fulfillments/${f.id}/ship`, { tracking: [{ number: `GH${f.id.slice(-6)}`, carrier: 'Parwani Dispatch' }] })
       expect(shipped.status).toBe(200)
     }
     order = (await c.get<R>(`/api/admin/orders/${placed.id}`)).body.order
@@ -102,7 +102,7 @@ describe.skipIf(!hasServer)('admin orders', () => {
 
   it('cancels an unshipped order and releases its reservations', async () => {
     const c = await adminClient()
-    const placed = await placeOrder([{ handle: 'kente-weave-tote', quantity: 1 }])
+    const placed = await placeOrder([{ handle: 'basin-mixer-tap', quantity: 1 }])
     const order = (await c.get<R>(`/api/admin/orders/${placed.id}`)).body.order
     const before = await levelsFor(order.items[0]!.variantId)
     const res = await c.post<R>(`/api/admin/orders/${placed.id}/cancel`, { reason: 'Customer request' })
@@ -113,9 +113,9 @@ describe.skipIf(!hasServer)('admin orders', () => {
 
   it('edits an order: propose with difference, then confirm a new version', async () => {
     const c = await adminClient()
-    const placed = await placeOrder([{ handle: 'single-origin-cocoa-nibs', quantity: 1 }])
+    const placed = await placeOrder([{ handle: 'ppr-pipe-4m', quantity: 1 }])
     const order = (await c.get<R>(`/api/admin/orders/${placed.id}`)).body.order
-    const variants = await c.get<{ data: { id: string; productTitle: string }[] }>('/api/admin/variants?q=Cocoa')
+    const variants = await c.get<{ data: { id: string; productTitle: string }[] }>('/api/admin/variants?q=PPR')
     const big = variants.body.data.find((v) => v.id !== order.items[0]!.variantId)!
     const proposed = await c.post<{ result: { differenceDue: number; change: { id: string } } }>(`/api/admin/orders/${placed.id}/edits`, {
       actions: [{ action: 'item_update', itemId: order.items[0]!.id, quantity: 2 }, { action: 'item_add', variantId: big.id, quantity: 1 }],
@@ -133,12 +133,12 @@ describe.skipIf(!hasServer)('admin orders', () => {
   it('creates an exchange that settles when the return arrives', async () => {
     const c = await adminClient()
     const [tema] = await locations()
-    const placed = await placeOrder([{ handle: 'adinkra-linen-shirt', variant: 0, quantity: 1 }])
+    const placed = await placeOrder([{ handle: 'smart-touch-switch', variant: 0, quantity: 1 }])
     let order = (await c.get<R>(`/api/admin/orders/${placed.id}`)).body.order
     await c.post(`/api/admin/orders/${placed.id}/fulfillments`, { locationId: tema!.id, items: [{ itemId: order.items[0]!.id, quantity: 1 }] })
     order = (await c.get<R>(`/api/admin/orders/${placed.id}`)).body.order
-    const shirts = await c.get<{ data: { id: string; title: string }[] }>('/api/admin/variants?q=Adinkra')
-    const size = shirts.body.data.find((v) => v.title === 'L / Natural')!
+    const switches = await c.get<{ data: { id: string; title: string }[] }>('/api/admin/variants?q=Touch')
+    const size = switches.body.data.find((v) => v.title === 'Grey / 1-way')!
     const ex = await c.post<R>(`/api/admin/orders/${placed.id}/exchanges`, { returnItems: [{ itemId: order.items[0]!.id, quantity: 1 }], newItems: [{ variantId: size.id, quantity: 1 }] })
     expect(ex.status).toBe(200)
     const ret = ex.body.order.returns[0]!
@@ -150,7 +150,7 @@ describe.skipIf(!hasServer)('admin orders', () => {
 
   it('members can fulfill and add notes but not refund or cancel', async () => {
     const member = await clientWithRole('member')
-    const placed = await placeOrder([{ handle: 'shea-body-butter-250ml', quantity: 1 }])
+    const placed = await placeOrder([{ handle: 'led-panel-light-18w', quantity: 1 }])
     expect((await member.post(`/api/admin/orders/${placed.id}/notes`, { message: 'Called customer' })).status).toBe(200)
     expect((await member.post(`/api/admin/orders/${placed.id}/cancel`, {})).status).toBe(403)
     expect((await member.post(`/api/admin/orders/${placed.id}/refund`, { amount: 100 })).status).toBe(403)

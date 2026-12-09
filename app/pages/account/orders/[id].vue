@@ -2,7 +2,7 @@
 import type { StoreOrderData } from '~/components/store/OrderView.vue'
 
 definePageMeta({ middleware: 'customer-auth' })
-useSeoMeta({ title: 'Order · Kola Market', robots: 'noindex' })
+useSeoMeta({ title: 'Order · Parwani', robots: 'noindex' })
 const route = useRoute()
 const order = ref<StoreOrderData | null>(null)
 const failed = ref(false)

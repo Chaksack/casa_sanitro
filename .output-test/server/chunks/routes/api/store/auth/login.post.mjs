@@ -1,0 +1,53 @@
+import { a as defineValidatedHandler } from '../../../../_/api.mjs';
+import { a as requirePublishableKey, f as fullName, s as setSessionActor } from '../../../../_/auth.mjs';
+import { r as rateLimit } from '../../../../_/rate-limit.mjs';
+import { u as useDb, x as customer, a as apiError } from '../../../../nitro/nitro.mjs';
+import { v as verifyPasswordConstantTime } from '../../../../_/password.mjs';
+import { and, eq, isNull } from 'drizzle-orm';
+import { l as loginSchema } from '../../../../_/auth2.mjs';
+import 'zod';
+import '../../../../_/crypto.mjs';
+import 'node:crypto';
+import '../../../../_/roles.mjs';
+import 'unhead/server';
+import 'vue';
+import 'unhead/legacy';
+import 'unhead/plugins';
+import 'node:http';
+import 'node:https';
+import 'node:events';
+import 'node:buffer';
+import 'node:fs';
+import 'node:path';
+import 'nostics';
+import 'uint8array-extras';
+import '@neondatabase/serverless';
+import 'drizzle-orm/neon-http';
+import 'drizzle-orm/neon-serverless';
+import 'drizzle-orm/node-postgres';
+import 'pg';
+import 'ws';
+import 'drizzle-orm/pg-core';
+import 'ulid';
+import 'resend';
+import 'node:url';
+import 'ipx';
+import '../../../../_/password2.mjs';
+import '@adonisjs/hash';
+import '@adonisjs/hash/drivers/scrypt';
+import '../../../../_/common.mjs';
+
+const login_post = defineValidatedHandler({ body: loginSchema }, async (event, { body }) => {
+  await requirePublishableKey(event);
+  await rateLimit(event, "customer-login", 10, 300);
+  await rateLimit(event, "customer-login-email", 10, 900, body.email);
+  const [row] = await useDb().select().from(customer).where(and(eq(customer.email, body.email), eq(customer.hasAccount, true), isNull(customer.deletedAt)));
+  const ok = await verifyPasswordConstantTime(row == null ? void 0 : row.passwordHash, body.password);
+  if (!row || !ok) throw apiError(401, "invalid_credentials", "Email or password is incorrect");
+  const session = { id: row.id, email: row.email, name: fullName(row.firstName, row.lastName) };
+  await setSessionActor(event, "customer", session);
+  return { customer: session };
+});
+
+export { login_post as default };
+//# sourceMappingURL=login.post.mjs.map

@@ -2,7 +2,15 @@
 import type { ProductCardData } from './ProductCard.vue'
 import { formatMoney, fromMinor, toMinor } from '#shared/utils/money'
 
-const props = defineProps<{ collection?: string; category?: string; title: string; description?: string | null; crumbs?: { label: string; to?: string }[] }>()
+const props = defineProps<{
+  collection?: string
+  category?: string
+  title: string
+  description?: string | null
+  crumbs?: { label: string; to?: string }[]
+  /** Shown as the page heading instead of the title text (the title becomes its alt text). */
+  logo?: { src: string; width: number; height: number }
+}>()
 
 interface ListResult {
   data: ProductCardData[]
@@ -25,6 +33,7 @@ const query = computed(() => ({
   limit: LIMIT,
   offset: Number(q.value.offset ?? 0) || 0,
   order: str(q.value.sort) ?? 'newest',
+  q: str(q.value.q),
   collection: props.collection,
   category: props.category,
   options: selectedOptions.value.join(',') || undefined,
@@ -92,7 +101,10 @@ const offset = computed(() => Number(q.value.offset ?? 0) || 0)
       </ol>
     </nav>
     <header class="listing__head">
-      <h1 class="section-heading">{{ title }}</h1>
+      <h1 class="section-heading" :class="{ 'listing__title--logo': logo }">
+        <img v-if="logo" :src="logo.src" :alt="title" :width="logo.width" :height="logo.height" class="listing__logo" fetchpriority="high">
+        <template v-else>{{ title }}</template>
+      </h1>
       <p v-if="description" class="lead heading-second">{{ description }}</p>
       <slot name="intro" />
     </header>
@@ -168,6 +180,17 @@ const offset = computed(() => Number(q.value.offset ?? 0) || 0)
 }
 .crumbs a {
   color: var(--ink-3);
+}
+.listing__title--logo {
+  line-height: 0;
+  margin-bottom: 8px;
+}
+.listing__logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(400px, 100%);
+  max-height: 104px;
 }
 .listing__head {
   display: flex;

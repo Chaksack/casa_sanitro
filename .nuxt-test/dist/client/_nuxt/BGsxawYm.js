@@ -1,0 +1,1 @@
+import{c as e,o as t}from"./BEmiNZqF.js";import{a as n}from"#entry";var r=t(async t=>{let{session:r,fetch:i}=n();if(r.value?.customer||await i(),!r.value?.customer)return e({path:`/account/login`,query:{redirect:t.fullPath}})});export{r as default};

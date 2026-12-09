@@ -46,7 +46,7 @@ async function submit() {
   <div class="stack" style="--stack-gap: 20px">
     <div class="stack" style="--stack-gap: 4px">
       <h1 class="page-title">Sign in</h1>
-      <p class="muted">Kola Market admin</p>
+      <p class="muted">Parwani admin</p>
     </div>
     <form class="stack" style="--stack-gap: 14px" novalidate @submit.prevent="submit">
       <UiInput v-model="form.email" label="Email" type="email" autocomplete="username" required :error="errors.email" />

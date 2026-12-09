@@ -20,7 +20,9 @@ const trail = computed(() => {
 })
 const children = computed(() => data.value.data.filter((c) => c.parentId === category.value?.id))
 const crumbs = computed(() => trail.value.map((c, i) => ({ label: c.name, to: i < trail.value.length - 1 ? `/categories/${trail.value.slice(0, i + 1).map((x) => x.handle).join('/')}` : undefined })))
-useSeoMeta({ title: () => `${category.value?.name ?? 'Category'} · Kola Market`, description: () => category.value?.description ?? undefined })
+const department = computed(() => (category.value ? departmentForCategory(category.value.handle) : undefined))
+const isDepartment = computed(() => department.value?.handle === category.value?.handle)
+useSeoMeta({ title: () => `${category.value?.name ?? 'Category'} · Parwani`, description: () => category.value?.description ?? undefined })
 useHead({
   script: [{ type: 'application/ld+json', innerHTML: () => JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: trail.value.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: `/categories/${trail.value.slice(0, i + 1).map((x) => x.handle).join('/')}` })) }) }],
 })
@@ -28,8 +30,13 @@ useHead({
 
 <template>
   <div v-if="category">
-    <StoreListing :category="category.handle" :title="category.name" :description="category.description" :crumbs="crumbs">
+    <StoreListing :category="category.handle" :title="category.name" :description="category.description" :crumbs="crumbs" :logo="isDepartment ? department?.logo : undefined">
       <template #intro>
+        <p v-if="department && isDepartment" class="dept-note">A Parwani department for {{ department.short.toLowerCase() }}</p>
+        <NuxtLink v-else-if="department" :to="department.to" class="dept-part">
+          <span>Part of</span>
+          <img :src="department.logo.src" :alt="department.name" :width="department.logo.width" :height="department.logo.height" class="dept-part__logo">
+        </NuxtLink>
         <nav v-if="children.length" class="subcats" aria-label="Subcategories">
           <NuxtLink v-for="c in children" :key="c.id" :to="`${route.path.replace(/\/$/, '')}/${c.handle}`" class="subcat">{{ c.name }}</NuxtLink>
         </nav>
@@ -39,6 +46,35 @@ useHead({
 </template>
 
 <style scoped>
+.dept-note {
+  margin-top: 2px;
+  font-family: var(--font-utility);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+.dept-part {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 6px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  color: var(--ink-2);
+  font-size: 13px;
+  text-decoration: none;
+}
+.dept-part:hover {
+  border-color: var(--ink);
+  text-decoration: none;
+}
+.dept-part__logo {
+  display: block;
+  width: auto;
+  height: 30px;
+}
 .subcats {
   display: flex;
   gap: 8px;
