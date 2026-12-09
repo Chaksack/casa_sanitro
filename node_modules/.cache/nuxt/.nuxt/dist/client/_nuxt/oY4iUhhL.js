@@ -1,0 +1,1 @@
+import{n as e}from"#entry";function t(){let t=e();return async function(e,n=`Copied to clipboard`){try{await navigator.clipboard.writeText(e),t.success(n)}catch{t.error(`Copy failed. Select the text and copy it manually.`)}}}export{t};

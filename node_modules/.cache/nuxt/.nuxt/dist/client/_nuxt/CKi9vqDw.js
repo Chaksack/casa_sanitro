@@ -1,0 +1,1 @@
+var e=[`owner`,`admin`,`member`],t={member:1,admin:2,owner:3};function n(e,n){return t[e]>=t[n]}function r(e,t){return e===`owner`||e===`admin`&&t!==`owner`}export{r as n,n as r,e as t};

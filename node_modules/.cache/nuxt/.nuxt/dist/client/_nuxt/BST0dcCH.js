@@ -1,0 +1,1 @@
+import{B as e,Ut as t,W as n,p as r,x as i}from"./C-jwT2yh.js";import{t as a}from"./BDNMzG2s.js";var o=Object.assign(a(i({__name:`Badge`,props:{mono:{type:Boolean}},setup(i){return(a,o)=>(e(),r(`span`,{class:t([`ui-badge`,{mono:i.mono}])},[n(a.$slots,`default`,{},void 0,!0)],2))}}),[[`__scopeId`,`data-v-50089a47`]]),{__name:`UiBadge`});export{o as t};

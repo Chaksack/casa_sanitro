@@ -1,0 +1,1 @@
+var e={paystack:{id:`paystack`,label:`Paystack`,currencies:[`GHS`,`NGN`,`USD`]},"paystack-momo":{id:`paystack-momo`,label:`Mobile money`,currencies:[`GHS`]},stripe:{id:`stripe`,label:`Stripe`,currencies:[`EUR`,`GBP`,`USD`]},manual:{id:`manual`,label:`Cash on delivery`,currencies:[]}};function t(t){return e[t]?.label??t}export{t};

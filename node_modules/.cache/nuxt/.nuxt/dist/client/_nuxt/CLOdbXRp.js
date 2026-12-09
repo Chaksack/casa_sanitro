@@ -1,0 +1,1 @@
+import{B as e,Ct as t,Kt as n,p as r,x as i}from"./C-jwT2yh.js";import{t as a}from"./xwozJItl.js";var o={class:`num`},s=Object.assign(i({__name:`Money`,props:{amount:{},currency:{}},setup(i){return(s,c)=>(e(),r(`span`,o,n(i.amount==null?`—`:t(a)(i.amount,i.currency)),1))}}),{__name:`UiMoney`});export{s as t};
