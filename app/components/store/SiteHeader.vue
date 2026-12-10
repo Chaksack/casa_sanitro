@@ -114,8 +114,6 @@ function search() {
 <style scoped>
 /* Utility line: small monospace annotations above the island. */
 .utility__inner {
-  max-width: 1252px;
-  margin: 0 auto;
   padding: 10px 24px 0;
   display: flex;
   align-items: center;
@@ -151,8 +149,6 @@ function search() {
   padding: 12px 24px 0;
 }
 .island {
-  max-width: 1204px;
-  margin: 0 auto;
   border-radius: 16px;
   background: var(--glass-bg);
   border: 1px solid var(--hairline);

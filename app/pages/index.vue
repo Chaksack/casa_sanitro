@@ -263,7 +263,6 @@ const promises = [
 .frame {
   position: relative;
   margin: 72px auto 0;
-  max-width: 1204px;
   padding: 8px;
   border-radius: 19px;
   background: #f5f5f5;

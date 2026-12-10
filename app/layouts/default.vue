@@ -100,8 +100,6 @@
 .site-main {
   flex: 1;
   width: 100%;
-  max-width: 1252px;
-  margin: 0 auto;
   padding: 0 24px;
 }
 .skip-link {

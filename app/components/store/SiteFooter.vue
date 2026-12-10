@@ -65,8 +65,6 @@ const columns = [
   -webkit-backdrop-filter: blur(20px);
 }
 .site-footer__inner {
-  max-width: 1064px;
-  margin: 0 auto;
   padding: 96px 24px 64px;
   display: grid;
   grid-template-columns: 1.6fr repeat(4, minmax(130px, 1fr));
@@ -132,8 +130,6 @@ const columns = [
   text-decoration: none;
 }
 .legal {
-  max-width: 1064px;
-  margin: 0 auto;
   padding: 20px 24px 32px;
   border-top: 1px solid var(--rule);
   display: flex;
